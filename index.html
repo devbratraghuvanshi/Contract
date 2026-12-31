@@ -1,0 +1,3004 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="artifact-type" content="dashboard">
+<meta name="design-style" content="aurora">
+<title>CCSU LLB Sem 1 · Contract-I (K-1005) Study Companion</title>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Geist+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<script src="https://unpkg.com/lucide@1.43.0/dist/umd/lucide.min.js"></script>
+<style>
+:root {
+  color-scheme: dark;
+
+  /* Aurora surfaces */
+  --background: #0c1214;
+  --surface-container-low: #111a1e;
+  --surface-container: #152024;
+  --surface-container-high: #1c2a30;
+
+  /* Ink */
+  --on-surface: #edf3f5;
+  --on-surface-variant: #94a8b0;
+
+  /* Borders */
+  --outline: #38515c;
+  --outline-variant: #213138;
+
+  /* Accents */
+  --primary: #63c7d6;
+  --on-primary: #081214;
+  --primary-container: #163840;
+  --on-primary-container: #c7f0f7;
+  --secondary: #5d7882;
+  --tertiary: #87d69b;
+  --error: #f27474;
+  --on-error: #1a0606;
+
+  /* Semantic */
+  --positive: #87d69b;
+  --warning: #e8b954;
+  --focus: #63c7d6;
+
+  /* Data series */
+  --data-1: #63c7d6;
+  --data-2: #87d69b;
+  --data-3: #e8b954;
+  --data-4: #f08c70;
+  --data-context: #415861;
+
+  /* Typography */
+  --font-headline: 'Instrument Sans', sans-serif;
+  --font-body: 'Plus Jakarta Sans', sans-serif;
+  --font-label: 'Geist Mono', monospace;
+
+  --display-size: clamp(1.5rem, 1.25rem + 1vw, 2rem);
+  --headline-size: clamp(1.2rem, 1.05rem + 0.5vw, 1.45rem);
+  --subhead-size: clamp(1rem, 0.95rem + 0.25vw, 1.125rem);
+  --body-size: clamp(0.9375rem, 0.91rem + 0.14vw, 1rem);
+  --label-size: 0.75rem;
+
+  /* Shape */
+  --rounded: 0.5rem;
+  --rounded-lg: 0.75rem;
+  --rounded-full: 9999px;
+
+  /* Style effects */
+  --hairline: 1px solid var(--outline-variant);
+  --hairline-strong: 1px solid var(--outline);
+  --panel-gradient: linear-gradient(180deg, #162226 0%, #111a1e 100%);
+  --heading-tracking: -0.025em;
+  --label-tracking: 0.06em;
+  --sage-tint: color-mix(in srgb, var(--tertiary) 13%, transparent);
+  --cyan-tint: color-mix(in srgb, var(--primary) 13%, transparent);
+  --amber-tint: color-mix(in srgb, var(--warning) 14%, transparent);
+  --error-tint: color-mix(in srgb, var(--error) 14%, transparent);
+  --backdrop-tint: color-mix(in srgb, var(--background) 76%, transparent);
+
+  /* Spacing scale */
+  --space-xs: 0.25rem;
+  --space-sm: 0.5rem;
+  --space-md: 1rem;
+  --space-lg: 1.5rem;
+  --space-xl: 2.25rem;
+
+  /* Motion */
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+  --dur-micro: 120ms;
+  --dur-short: 220ms;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+html, body {
+  overflow-x: clip;
+  margin: 0;
+  padding: 0;
+  background: var(--background);
+  color: var(--on-surface);
+  font-family: var(--font-body);
+  font-size: var(--body-size);
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+}
+header { position: static !important; }
+
+button, input, select {
+  font-family: inherit;
+  color: inherit;
+}
+
+:focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: 2px;
+}
+
+/* App Shell */
+.app-shell {
+  display: flex;
+  min-height: 100vh;
+  width: 100%;
+}
+
+/* Sidebar */
+.sidebar {
+  width: 280px;
+  flex-shrink: 0;
+  background: var(--surface-container-low);
+  border-right: var(--hairline);
+  display: flex;
+  flex-direction: column;
+  transition: width var(--dur-short) var(--ease-out), transform var(--dur-short) var(--ease-out);
+  z-index: 40;
+}
+
+.app-shell.sidebar-collapsed .sidebar {
+  width: 0;
+  overflow: hidden;
+  border-right: none;
+}
+
+.sidebar-head {
+  padding: var(--space-md) var(--space-md) var(--space-sm);
+  border-bottom: var(--hairline);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-sm);
+}
+
+.brand-title {
+  font-family: var(--font-headline);
+  font-weight: 600;
+  font-size: 1.05rem;
+  letter-spacing: var(--heading-tracking);
+  color: var(--on-surface);
+  margin: 0;
+}
+
+.brand-sub {
+  font-family: var(--font-label);
+  font-size: var(--label-size);
+  color: var(--primary);
+  letter-spacing: var(--label-tracking);
+  text-transform: uppercase;
+  margin-top: 2px;
+}
+
+.nav-section {
+  padding: var(--space-sm) var(--space-sm) var(--space-xs);
+}
+
+.nav-group-label {
+  font-family: var(--font-label);
+  font-size: var(--label-size);
+  letter-spacing: var(--label-tracking);
+  text-transform: uppercase;
+  color: var(--on-surface-variant);
+  padding: var(--space-xs) var(--space-sm);
+}
+
+.nav-btn {
+  width: 100%;
+  min-height: 44px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-sm);
+  padding: var(--space-sm) var(--space-sm);
+  background: transparent;
+  border: 1px solid transparent;
+  border-radius: var(--rounded);
+  color: var(--on-surface-variant);
+  font-size: 0.9rem;
+  font-weight: 500;
+  text-align: left;
+  cursor: pointer;
+  transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out);
+}
+
+.nav-btn:hover {
+  background: var(--surface-container-high);
+  color: var(--on-surface);
+}
+
+.nav-btn.active {
+  background: var(--primary-container);
+  color: var(--on-primary-container);
+  border-color: color-mix(in srgb, var(--primary) 35%, transparent);
+}
+
+.nav-btn-left {
+  display: flex;
+  align-items: center;
+  gap: var(--space-sm);
+  min-width: 0;
+}
+
+.nav-btn-left span {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.nav-count {
+  font-family: var(--font-label);
+  font-size: var(--label-size);
+  color: var(--on-surface-variant);
+  flex-shrink: 0;
+}
+
+.sidebar-footer {
+  margin-top: auto;
+  padding: var(--space-md);
+  border-top: var(--hairline);
+}
+
+.progress-meta {
+  display: flex;
+  justify-content: space-between;
+  font-family: var(--font-label);
+  font-size: var(--label-size);
+  color: var(--on-surface-variant);
+  margin-bottom: var(--space-xs);
+}
+
+.progress-track {
+  height: 6px;
+  background: var(--background);
+  border-radius: var(--rounded-full);
+  overflow: hidden;
+  border: var(--hairline);
+}
+
+.progress-fill {
+  height: 100%;
+  background: var(--tertiary);
+  width: 0%;
+  transition: width var(--dur-short) var(--ease-out);
+}
+
+/* Main Column */
+.main-col {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+.topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-sm);
+  padding: var(--space-sm) var(--space-lg);
+  border-bottom: var(--hairline);
+  background: var(--surface-container-low);
+}
+
+.topbar-left {
+  display: flex;
+  align-items: center;
+  gap: var(--space-sm);
+  min-width: 0;
+}
+
+.icon-btn {
+  min-width: 44px;
+  min-height: 44px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--surface-container);
+  border: var(--hairline);
+  border-radius: var(--rounded);
+  color: var(--on-surface);
+  cursor: pointer;
+  transition: background-color var(--dur-micro) var(--ease-out);
+}
+
+.icon-btn:hover {
+  background: var(--surface-container-high);
+}
+
+.topbar-crumb {
+  font-family: var(--font-label);
+  font-size: var(--label-size);
+  color: var(--on-surface-variant);
+  letter-spacing: var(--label-tracking);
+  text-transform: uppercase;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.topbar-actions {
+  display: flex;
+  align-items: center;
+  gap: var(--space-sm);
+}
+
+.btn {
+  min-height: 44px;
+  padding: var(--space-xs) var(--space-md);
+  border-radius: var(--rounded);
+  border: var(--hairline-strong);
+  background: transparent;
+  color: var(--on-surface);
+  font-size: 0.875rem;
+  font-weight: 500;
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-xs);
+  cursor: pointer;
+  transition: background-color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
+}
+
+.btn:hover {
+  background: var(--surface-container-high);
+}
+
+.btn-primary {
+  background: var(--primary);
+  color: var(--on-primary);
+  border-color: var(--primary);
+  font-weight: 600;
+}
+
+.btn-primary:hover {
+  background: color-mix(in srgb, var(--primary) 86%, var(--on-surface));
+}
+
+.btn-sm {
+  min-height: 36px;
+  padding: var(--space-xs) var(--space-sm);
+  font-size: 0.8125rem;
+}
+
+.btn:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+/* Main Content Area */
+.content-wrap {
+  width: 100%;
+  max-width: 1020px;
+  margin: 0 auto;
+  padding: var(--space-lg);
+}
+
+.reading-wrap {
+  max-width: 74ch;
+}
+
+/* Typography & Headers */
+.page-head {
+  margin-bottom: var(--space-lg);
+  padding-bottom: var(--space-md);
+  border-bottom: var(--hairline);
+}
+
+.page-kicker {
+  font-family: var(--font-label);
+  font-size: var(--label-size);
+  letter-spacing: var(--label-tracking);
+  text-transform: uppercase;
+  color: var(--primary);
+  margin-bottom: var(--space-xs);
+}
+
+.page-title {
+  font-family: var(--font-headline);
+  font-size: var(--display-size);
+  font-weight: 600;
+  letter-spacing: var(--heading-tracking);
+  line-height: 1.12;
+  margin: 0 0 var(--space-xs);
+}
+
+.page-lede {
+  color: var(--on-surface-variant);
+  margin: 0;
+  max-width: 65ch;
+}
+
+.section-title {
+  font-family: var(--font-headline);
+  font-size: var(--headline-size);
+  font-weight: 600;
+  letter-spacing: var(--heading-tracking);
+  line-height: 1.2;
+  margin: 0 0 var(--space-sm);
+}
+
+.subhead {
+  font-family: var(--font-headline);
+  font-size: var(--subhead-size);
+  font-weight: 600;
+  margin: 0 0 var(--space-xs);
+}
+
+.data-label {
+  font-family: var(--font-label);
+  font-size: var(--label-size);
+  letter-spacing: var(--label-tracking);
+  text-transform: uppercase;
+  color: var(--on-surface-variant);
+}
+
+/* Panels & Grids */
+.panel {
+  background: var(--panel-gradient);
+  border: var(--hairline);
+  border-radius: var(--rounded-lg);
+  padding: var(--space-lg);
+}
+
+.panel-compact {
+  padding: var(--space-md);
+}
+
+.well {
+  background: var(--background);
+  border: var(--hairline);
+  border-radius: var(--rounded);
+  padding: var(--space-md);
+}
+
+.kpi-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(180px, 100%), 1fr));
+  gap: var(--space-md);
+  margin-bottom: var(--space-lg);
+}
+
+.kpi-val {
+  font-family: var(--font-headline);
+  font-size: 1.75rem;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: var(--heading-tracking);
+  margin: var(--space-xs) 0 2px;
+}
+
+.kpi-note {
+  font-family: var(--font-label);
+  font-size: var(--label-size);
+  color: var(--tertiary);
+}
+
+.card-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(270px, 100%), 1fr));
+  gap: var(--space-md);
+}
+
+.two-col-asymm {
+  display: grid;
+  grid-template-columns: minmax(0, 1.55fr) minmax(0, 1fr);
+  gap: var(--space-lg);
+  align-items: start;
+}
+
+/* Chips & Badges */
+.chip-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-sm);
+  align-items: center;
+}
+
+.badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 2px var(--space-sm);
+  border-radius: var(--rounded);
+  font-family: var(--font-label);
+  font-size: var(--label-size);
+  border: var(--hairline);
+  background: var(--surface-container-high);
+  color: var(--on-surface-variant);
+}
+
+.badge-p1 {
+  background: var(--cyan-tint);
+  color: var(--primary);
+  border-color: color-mix(in srgb, var(--primary) 35%, transparent);
+}
+
+.badge-p2 {
+  background: var(--amber-tint);
+  color: var(--warning);
+  border-color: color-mix(in srgb, var(--warning) 35%, transparent);
+}
+
+.badge-p3 {
+  background: var(--sage-tint);
+  color: var(--tertiary);
+  border-color: color-mix(in srgb, var(--tertiary) 35%, transparent);
+}
+
+.badge-done {
+  background: var(--sage-tint);
+  color: var(--tertiary);
+  border-color: color-mix(in srgb, var(--tertiary) 35%, transparent);
+}
+
+.filter-pill {
+  min-height: 38px;
+  padding: var(--space-xs) var(--space-md);
+  border-radius: var(--rounded-full);
+  border: var(--hairline-strong);
+  background: transparent;
+  color: var(--on-surface-variant);
+  font-size: 0.85rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out);
+}
+
+.filter-pill:hover {
+  background: var(--surface-container-high);
+  color: var(--on-surface);
+}
+
+.filter-pill.active {
+  background: var(--primary-container);
+  color: var(--on-primary-container);
+  border-color: color-mix(in srgb, var(--primary) 45%, transparent);
+}
+
+/* Inputs */
+.field-group {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.field-label {
+  font-family: var(--font-label);
+  font-size: var(--label-size);
+  letter-spacing: var(--label-tracking);
+  text-transform: uppercase;
+  color: var(--on-surface-variant);
+}
+
+.input-control {
+  min-height: 44px;
+  width: 100%;
+  padding: var(--space-xs) var(--space-md);
+  background: var(--background);
+  border: var(--hairline-strong);
+  border-radius: var(--rounded);
+  color: var(--on-surface);
+  font-size: 0.9375rem;
+}
+
+select.input-control {
+  padding-right: var(--space-xl);
+}
+
+.search-bar-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: var(--space-sm);
+  align-items: end;
+  margin-bottom: var(--space-lg);
+}
+
+/* List Rows & Topic Reader */
+.list-stack > * + * {
+  margin-top: var(--space-sm);
+}
+
+.topic-row {
+  width: 100%;
+  text-align: left;
+  background: var(--surface-container);
+  border: var(--hairline);
+  border-radius: var(--rounded);
+  padding: var(--space-md);
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-xs);
+  transition: background-color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
+}
+
+.topic-row:hover {
+  background: var(--surface-container-high);
+  border-color: var(--outline);
+}
+
+.topic-row-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: var(--space-sm);
+}
+
+.topic-row-title {
+  font-family: var(--font-headline);
+  font-weight: 600;
+  font-size: 1.05rem;
+  color: var(--on-surface);
+  margin: 0;
+}
+
+.topic-section {
+  padding: var(--space-md) 0;
+  border-bottom: var(--hairline);
+}
+
+.topic-section:last-of-type {
+  border-bottom: none;
+}
+
+.topic-section h3 {
+  font-family: var(--font-headline);
+  font-size: 1.08rem;
+  font-weight: 600;
+  color: var(--primary);
+  margin: 0 0 var(--space-sm);
+}
+
+.topic-section ul {
+  margin: var(--space-xs) 0 0;
+  padding-left: 1.25rem;
+}
+
+.topic-section li + li {
+  margin-top: var(--space-xs);
+}
+
+.callout {
+  border-left: 3px solid var(--primary);
+  background: var(--surface-container);
+  padding: var(--space-md);
+  border-radius: 0 var(--rounded) var(--rounded) 0;
+  margin: var(--space-sm) 0;
+}
+
+.callout-warn {
+  border-left-color: var(--warning);
+  background: var(--amber-tint);
+}
+
+.topic-nav-bar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: var(--space-md);
+  margin-top: var(--space-xl);
+  padding-top: var(--space-md);
+  border-top: var(--hairline);
+}
+
+/* Accordion / Details */
+details.qa-item {
+  background: var(--surface-container);
+  border: var(--hairline);
+  border-radius: var(--rounded);
+  padding: var(--space-md);
+}
+
+details.qa-item + details.qa-item {
+  margin-top: var(--space-sm);
+}
+
+details.qa-item summary {
+  cursor: pointer;
+  list-style: none;
+  font-weight: 600;
+  color: var(--on-surface);
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: var(--space-sm);
+}
+
+details.qa-item summary::-webkit-details-marker {
+  display: none;
+}
+
+details.qa-item[open] summary {
+  padding-bottom: var(--space-sm);
+  border-bottom: var(--hairline);
+  margin-bottom: var(--space-sm);
+}
+
+.qa-body p {
+  margin: 0 0 var(--space-sm);
+}
+
+.qa-body p:last-child {
+  margin-bottom: 0;
+}
+
+/* Tables */
+.data-table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.data-table th {
+  font-family: var(--font-label);
+  font-size: var(--label-size);
+  letter-spacing: var(--label-tracking);
+  text-transform: uppercase;
+  color: var(--on-surface-variant);
+  text-align: left;
+  padding: var(--space-sm);
+  border-bottom: var(--hairline-strong);
+}
+
+.data-table td {
+  padding: var(--space-sm);
+  border-bottom: var(--hairline);
+  vertical-align: top;
+}
+
+/* Quiz */
+.quiz-option {
+  width: 100%;
+  min-height: 44px;
+  text-align: left;
+  padding: var(--space-sm) var(--space-md);
+  background: var(--background);
+  border: var(--hairline-strong);
+  border-radius: var(--rounded);
+  color: var(--on-surface);
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: var(--space-sm);
+  transition: background-color var(--dur-micro) var(--ease-out);
+}
+
+.quiz-option:hover:not(:disabled) {
+  background: var(--surface-container-high);
+}
+
+.quiz-option.correct {
+  background: var(--sage-tint);
+  border-color: var(--tertiary);
+  color: var(--tertiary);
+}
+
+.quiz-option.wrong {
+  background: var(--error-tint);
+  border-color: var(--error);
+  color: var(--error);
+}
+
+/* Mobile Slide-Out Drawer */
+.sidebar-backdrop {
+  display: none;
+  position: fixed;
+  inset: 0;
+  background: var(--backdrop-tint);
+  z-index: 35;
+}
+
+@media (max-width: 900px) {
+  .sidebar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    bottom: 0;
+    width: 280px;
+    transform: translateX(-100%);
+  }
+  .app-shell.mobile-drawer-open .sidebar {
+    transform: translateX(0);
+    width: 280px;
+  }
+  .app-shell.mobile-drawer-open .sidebar-backdrop {
+    display: block;
+  }
+  .app-shell.sidebar-collapsed .sidebar {
+    width: 280px;
+  }
+  .two-col-asymm {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 640px) {
+  .topbar {
+    padding: var(--space-sm) var(--space-md);
+  }
+  .content-wrap {
+    padding: var(--space-md);
+  }
+  .panel {
+    padding: var(--space-md);
+  }
+  .topic-nav-bar {
+    flex-direction: column;
+    align-items: stretch;
+  }
+  .search-bar-row {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+</style>
+</head>
+<body>
+<div class="app-shell" id="app-shell">
+  <div class="sidebar-backdrop" id="sidebar-backdrop" onclick="closeMobileDrawer()"></div>
+
+  <aside class="sidebar" id="sidebar" aria-label="Course navigation">
+    <div class="sidebar-head">
+      <div>
+        <div class="brand-title">Contract-I (K-1005)</div>
+        <div class="brand-sub">CCSU LLB Sem 1 · ICA 1872</div>
+      </div>
+      <button class="icon-btn" type="button" onclick="toggleSidebar()" aria-label="Close navigation menu" title="Toggle sidebar">
+        <i data-lucide="panel-left-close" width="18" height="18" aria-hidden="true"></i>
+      </button>
+    </div>
+
+    <nav class="nav-section" aria-label="Primary sections">
+      <div class="nav-group-label">Workspace</div>
+      <button class="nav-btn active" type="button" data-view="dashboard" onclick="navigateTo('dashboard')">
+        <span class="nav-btn-left"><i data-lucide="layout-dashboard" width="16" height="16" aria-hidden="true"></i><span>Dashboard</span></span>
+      </button>
+      <button class="nav-btn" type="button" data-view="top10" onclick="navigateTo('top10')">
+        <span class="nav-btn-left"><i data-lucide="award" width="16" height="16" aria-hidden="true"></i><span>Top 10 Questions</span></span>
+        <span class="nav-count">10</span>
+      </button>
+      <button class="nav-btn" type="button" data-view="topics" onclick="navigateTo('topics')">
+        <span class="nav-btn-left"><i data-lucide="book-open" width="16" height="16" aria-hidden="true"></i><span>Syllabus Topics</span></span>
+        <span class="nav-count">26</span>
+      </button>
+      <button class="nav-btn" type="button" data-view="qbank" onclick="navigateTo('qbank')">
+        <span class="nav-btn-left"><i data-lucide="file-text" width="16" height="16" aria-hidden="true"></i><span>Question Banks</span></span>
+        <span class="nav-count">24</span>
+      </button>
+      <button class="nav-btn" type="button" data-view="cases" onclick="navigateTo('cases')">
+        <span class="nav-btn-left"><i data-lucide="scale" width="16" height="16" aria-hidden="true"></i><span>Case Laws</span></span>
+        <span class="nav-count">15</span>
+      </button>
+      <button class="nav-btn" type="button" data-view="revision" onclick="navigateTo('revision')">
+        <span class="nav-btn-left"><i data-lucide="zap" width="16" height="16" aria-hidden="true"></i><span>Quick Revision</span></span>
+      </button>
+      <button class="nav-btn" type="button" data-view="quiz" onclick="navigateTo('quiz')">
+        <span class="nav-btn-left"><i data-lucide="check-square" width="16" height="16" aria-hidden="true"></i><span>MCQ Mock Test</span></span>
+        <span class="nav-count">20</span>
+      </button>
+      <button class="nav-btn" type="button" data-view="bookmarks" onclick="navigateTo('bookmarks')">
+        <span class="nav-btn-left"><i data-lucide="bookmark" width="16" height="16" aria-hidden="true"></i><span>Bookmarks</span></span>
+        <span class="nav-count" id="nav-bm-count">0</span>
+      </button>
+      <button class="nav-btn" type="button" data-view="search" onclick="navigateTo('search')">
+        <span class="nav-btn-left"><i data-lucide="search" width="16" height="16" aria-hidden="true"></i><span>Global Search</span></span>
+      </button>
+    </nav>
+
+    <div class="nav-section">
+      <div class="nav-group-label">Priority Filter</div>
+      <button class="nav-btn" type="button" onclick="jumpToPriority(1)">
+        <span class="nav-btn-left"><i data-lucide="layers" width="16" height="16" aria-hidden="true"></i><span>Priority 1 (Core)</span></span>
+        <span class="nav-count">9</span>
+      </button>
+      <button class="nav-btn" type="button" onclick="jumpToPriority(2)">
+        <span class="nav-btn-left"><i data-lucide="layers" width="16" height="16" aria-hidden="true"></i><span>Priority 2 (High)</span></span>
+        <span class="nav-count">10</span>
+      </button>
+      <button class="nav-btn" type="button" onclick="jumpToPriority(3)">
+        <span class="nav-btn-left"><i data-lucide="layers" width="16" height="16" aria-hidden="true"></i><span>Priority 3 (Focused)</span></span>
+        <span class="nav-count">7</span>
+      </button>
+    </div>
+
+    <div class="sidebar-footer">
+      <div class="progress-meta">
+        <span>READING PROGRESS</span>
+        <span id="sidebar-progress-text">0 / 26</span>
+      </div>
+      <div class="progress-track">
+        <div class="progress-fill" id="sidebar-progress-bar"></div>
+      </div>
+    </div>
+  </aside>
+
+  <div class="main-col">
+    <header class="topbar">
+      <div class="topbar-left">
+        <button class="icon-btn" type="button" onclick="toggleSidebar()" aria-label="Toggle navigation sidebar" title="Menu">
+          <i data-lucide="menu" width="18" height="18" aria-hidden="true"></i>
+        </button>
+        <div class="topbar-crumb" id="topbar-crumb">CCSU K-1005 · DASHBOARD</div>
+      </div>
+      <div class="topbar-actions">
+        <button class="btn btn-sm" type="button" onclick="navigateTo('search')" aria-label="Open global search">
+          <i data-lucide="search" width="15" height="15" aria-hidden="true"></i>
+          <span>Search</span>
+        </button>
+        <button class="btn btn-sm btn-primary" type="button" id="resume-top-btn" onclick="resumeLastTopic()">
+          <i data-lucide="play" width="14" height="14" aria-hidden="true"></i>
+          <span>Resume</span>
+        </button>
+      </div>
+    </header>
+
+    <main class="content-wrap" id="main-content" tabindex="-1"></main>
+  </div>
+</div>
+
+<api-shim></api-shim>
+
+<script>
+const TOPICS = [
+  {
+    id: `t1`,
+    unit: `Unit I`,
+    priority: 1,
+    title: `Nature and Essentials of a Valid Contract`,
+    sections: `Secs. 2(e), 2(h), 10 · Indian Contract Act, 1872`,
+    summary: `All contracts are agreements, but all agreements are not contracts. An agreement enforceable by law is a contract.`,
+    essentials: [
+      `Offer and Acceptance (Consensus ad idem — meeting of minds)`,
+      `Intention to create legal relations (commercial vs domestic)`,
+      `Lawful Consideration (quid pro quo)`,
+      `Capacity to contract (major, sound mind, not disqualified — Sec. 11)`,
+      `Free Consent (free from coercion, undue influence, fraud, misrepresentation, mistake — Sec. 14)`,
+      `Lawful Object (not forbidden, immoral, or opposed to public policy — Sec. 23)`,
+      `Certainty and Possibility of Performance (Secs. 29, 56)`
+    ],
+    illustrations: [
+      `A agrees to sell a watch to B for ₹10,000; B accepts — valid bilateral contract.`,
+      `A husband promises monthly maintenance to his wife while living apart amicably — domestic arrangement lacking legal intention (Balfour v. Balfour).`
+    ],
+    cases: [`Balfour v. Balfour (1919)`, `Carlill v. Carbolic Smoke Ball Co. (1893)`],
+    detailedNotes: `The Indian Contract Act, 1872 (in force for over 150 years) codified contract principles in India to bring uniformity over prior personal laws and precedent. Under Section 2(h), a contract is an agreement enforceable by law. Section 10 enumerates the core conditions: free consent of competent parties, for a lawful consideration and with a lawful object, not expressly declared void. Contract law governs the full lifecycle: formation, performance, breach, remedies, and discharge, grounded in freedom of contract, consensus ad idem, and privity.`,
+    examOutline: `Define agreement (Sec. 2(e)) and contract (Sec. 2(h)). Quote Section 10 and explain all essential elements with one illustration each. Conclude by distinguishing social/domestic agreements from legally binding contracts using Balfour v. Balfour.`,
+    revisionPoints: [
+      `Sec. 2(h): Agreement enforceable by law = Contract.`,
+      `Sec. 10: Free consent + Competency + Lawful consideration & object + Not expressly void.`,
+      `Missing element makes agreement void, voidable, or unenforceable.`
+    ]
+  },
+  {
+    id: `t2`,
+    unit: `Unit II`,
+    priority: 1,
+    title: `Offer, Proposal, Acceptance and Revocation`,
+    sections: `Secs. 2(a), 2(b), 3, 4, 5, 6, 7 · ICA, 1872`,
+    summary: `A proposal signifies willingness to do or abstain from doing something to obtain assent; when accepted, it becomes a promise.`,
+    essentials: [
+      `Offer must show intention to create legal relations and be communicated (Sec. 4).`,
+      `Terms must be definite, not vague or mere invitation to offer.`,
+      `Acceptance must be absolute, unconditional (mirror image rule), and communicated (Sec. 7).`,
+      `Postal Rule (Sec. 4): Acceptance complete against proposer when posted; against acceptor when it reaches proposer.`,
+      `Instantaneous communication (telephone/email): Contract formed where acceptance is received (Bhagwandas Kedia).`,
+      `Revocation (Sec. 5) & Lapse (Sec. 6): Expiry of time, counter-offer, non-fulfilment of condition, death/insanity known before acceptance.`
+    ],
+    illustrations: [
+      `A offers to sell a farm for £1,000; B replies offering £950 (counter-offer). Original offer terminates (Hyde v. Wrench).`,
+      `A posts acceptance by letter; letter is lost in transit — contract is still binding on proposer upon posting (Adams v. Lindsell; Household Fire Insurance).`
+    ],
+    cases: [`Carlill v. Carbolic Smoke Ball Co.`, `Lalman Shukla v. Gauri Dutt`, `Bhagwandas Goverdhandas Kedia v. Girdharilal`, `Hyde v. Wrench`, `Felthouse v. Bindley`],
+    detailedNotes: `Under Section 2(a), an offer must be communicated to the offeree; acting in ignorance of a reward creates no contract (Lalman Shukla). Silence cannot constitute acceptance (Felthouse v. Bindley). Section 4 splits completion of acceptance: as against the proposer when put in transmission out of the acceptor's power; as against the acceptor when it comes to the proposer's knowledge. This enables the acceptor to revoke acceptance before it reaches the proposer (Sec. 5), whereas the proposer cannot revoke once the acceptance letter is posted.`,
+    examOutline: `Define Proposal (Sec. 2(a)) and Acceptance (Sec. 2(b)). Explain communication rules under Sec. 4 contrasting postal vs instantaneous modes (Bhagwandas Kedia), and detail revocation (Sec. 5) and lapse (Sec. 6).`,
+    revisionPoints: [
+      `Sec. 4 asymmetry: Proposer bound on dispatch; acceptor bound on receipt.`,
+      `Counter-offer destroys original offer (Hyde v. Wrench).`,
+      `Cross-offers made in ignorance do not form a contract (Tinn v. Hoffman).`
+    ]
+  },
+  {
+    id: `t3`,
+    unit: `Unit III`,
+    priority: 1,
+    title: `Consideration and Exceptions`,
+    sections: `Secs. 2(d), 25 · ICA, 1872`,
+    summary: `Consideration is "something in return" (quid pro quo) — the price for which the promise of the other is bought.`,
+    essentials: [
+      `Must move at the desire of the promisor (Durga Prasad v. Baldeo).`,
+      `May move from the promisee or any other person (Chinaya v. Ramayya).`,
+      `May be past, present (executed), or future (executory).`,
+      `Need not be adequate, though inadequacy may test free consent (Sec. 25, Expl. 2).`,
+      `Must be real, certain, lawful, and beyond pre-existing legal duty.`,
+      `Exceptions (Sec. 25): (1) Natural love & affection in writing & registered; (2) Past voluntary service compensation; (3) Written signed promise to pay time-barred debt; plus completed gifts and agency.`
+    ],
+    illustrations: [
+      `A builds market shops on Collector's order; shopkeepers promise commission. Unenforceable because not built at shopkeepers' desire (Durga Prasad).`,
+      `A owes B ₹1,000 barred by limitation; A signs a written promise to pay ₹500 — valid contract under Sec. 25(3).`
+    ],
+    cases: [`Currie v. Misa`, `Durga Prasad v. Baldeo`, `Chinaya v. Ramayya`, `Rajlusmi Dabee v. Bhootnath (1900)`],
+    detailedNotes: `Under Section 2(d), "Ex nudo pacto non oritur actio" applies generally: agreements without consideration are void unless covered by Section 25. Unlike English law, Indian law recognizes past voluntary consideration if done for the promisor and allows consideration to move from a third party. Under Section 25(1), natural love and affection fails if parties are estranged despite registration (Rajlusmi Dabee v. Bhootnath).`,
+    examOutline: `Quote Sec. 2(d) and Pollock/Currie v. Misa definitions. List 6 essentials with cases, then systematically state Section 25 exceptions with statutory illustrations.`,
+    revisionPoints: [
+      `Sec. 2(d): Act, abstinence, or promise at desire of promisor.`,
+      `Inadequacy alone does not invalidate a freely consented contract.`,
+      `Three core Sec. 25 exceptions: Love/Affection (written+registered), Past Voluntary Act, Time-barred Debt (written+signed).`
+    ]
+  },
+  {
+    id: `t4`,
+    unit: `Unit V`,
+    priority: 1,
+    title: `Capacity to Contract and Minor's Agreement`,
+    sections: `Secs. 11, 12, 65, 68 · ICA, 1872; Sec. 33 Specific Relief Act, 1963`,
+    summary: `Every person is competent who is of the age of majority (18+), of sound mind, and not disqualified by law. A minor's agreement is void ab initio.`,
+    essentials: [
+      `Minor's agreement is void ab initio, not merely voidable (Mohori Bibee v. Dharmodas Ghose).`,
+      `No estoppel against a minor even on fraudulent age misrepresentation.`,
+      `No ratification on attaining majority (fresh promissory note lacks consideration).`,
+      `Minor can be a beneficiary/promisee and admitted to partnership benefits (Sec. 30, Partnership Act).`,
+      `Necessaries supplied to minor or dependents reimbursed from minor's property only, no personal liability (Sec. 68).`,
+      `Equitable Doctrine of Restitution: traceable property/goods may be restored; cash cannot be recovered as that enforces a void loan (Sec. 33 SRA 1963 allows compensation if minor seeks cancellation or resists).`
+    ],
+    illustrations: [
+      `Dharmodas Ghose, a minor, mortgaged property for ₹20,000 and received ₹8,000. Mortgage held void ab initio; lender could not recover.`,
+      `A supplies food/housing suited to condition in life to B, a lunatic or minor — A is reimbursed from B's estate under Sec. 68.`
+    ],
+    cases: [`Mohori Bibee v. Dharmodas Ghose (1903)`, `Sarbijit Singh v. Harbhajan Singh`],
+    detailedNotes: `Section 11 paired with the Indian Majority Act, 1875 sets majority at 18 years. In Mohori Bibee, the Privy Council settled that a minor is incompetent to contract, rendering the agreement completely void (Sections 64 and 65 do not normally apply to minors' contracts because there was never a valid contract). Guardians may contract on a minor's behalf only within legal authority and for the minor's benefit (e.g., certified guardian selling property with court sanction).`,
+    examOutline: `Cite Sec. 11 and Mohori Bibee. Detail the 6 effects of minor's agreements (void ab initio, no estoppel, no ratification, beneficiary rule, necessaries under Sec. 68, and restitution under Sec. 33 SRA).`,
+    revisionPoints: [
+      `Mohori Bibee (1903): Minor's contract is void ab initio.`,
+      `Sec. 68: Liability attaches to minor's estate for necessaries, never personally.`,
+      `No estoppel and no post-majority ratification.`
+    ]
+  },
+  {
+    id: `t5`,
+    unit: `Unit VI`,
+    priority: 1,
+    title: `Free Consent and Its Vitiating Elements`,
+    sections: `Secs. 13, 14, 15, 16, 17, 18, 19, 19A, 64, 75 · ICA, 1872`,
+    summary: `Consent means agreeing on the same thing in the same sense (Sec. 13). Free consent (Sec. 14) is absent when caused by coercion, undue influence, fraud, misrepresentation, or mistake.`,
+    essentials: [
+      `Coercion (Sec. 15): Committing/threatening IPC-forbidden act or unlawful detention of property (includes suicide threat: Chikkam Ammiraju).`,
+      `Undue Influence (Sec. 16): Position to dominate will (fiduciary/authority/mental distress) used for unfair advantage; burden of proof on dominant party if unconscionable.`,
+      `Fraud (Sec. 17): False suggestion, active concealment, promise without intent to perform, or deceptive act with intent to deceive (Derry v. Peek).`,
+      `Misrepresentation (Sec. 18): Innocent or negligent false assertion of material fact without intent to deceive.`,
+      `Effect: Coercion, Undue Influence, Fraud, and Misrepresentation render contract voidable (Secs. 19, 19A); Fraud also gives right to damages.`
+    ],
+    illustrations: [
+      `Husband threatens suicide to compel wife and son to sign release deed — held coercion (Chikkam Ammiraju v. Chickam Seshamma).`,
+      `A sells unsound horse at auction without speaking — mere silence is not fraud unless duty to speak exists.`
+    ],
+    cases: [`Chikkam Ammiraju v. Chickam Seshamma`, `Lakshmi Amma v. T. Narayana`, `Derry v. Peek (1889)`, `Keates v. Lord Cadogan`],
+    detailedNotes: `Free consent preserves consensus ad idem. Fraud requires knowledge of falsity, absence of honest belief, or recklessness (Derry v. Peek), whereas misrepresentation is made bona fide without intent to deceive. Mere silence is not fraud unless there is a duty to speak (fiduciary relations), silence is equivalent to speech, half-truths are uttered, or circumstances change. Under Section 75, a party rightfully rescinding a voidable contract is entitled to compensation.`,
+    examOutline: `Define Consent (Sec. 13) and Free Consent (Sec. 14). Explain Coercion (15), Undue Influence (16), Fraud (17), and Misrepresentation (18) with one case each, and compare Fraud vs Misrepresentation.`,
+    revisionPoints: [
+      `Secs. 15–18 vitiate consent making contract voidable under Secs. 19/19A.`,
+      `Fraud = deceit + damages; Misrepresentation = innocent misstatement + rescission.`,
+      `Undue influence shifts burden of proof to dominant party in unconscionable deals.`
+    ]
+  },
+  {
+    id: `t6`,
+    unit: `Unit VI`,
+    priority: 1,
+    title: `Mistake of Fact and Mistake of Law`,
+    sections: `Secs. 20, 21, 22 · ICA, 1872`,
+    summary: `Bilateral mistake of essential fact renders an agreement void (Sec. 20); unilateral mistake or mistake of Indian law does not make a contract voidable.`,
+    essentials: [
+      `Bilateral Mistake of Fact (Sec. 20): Both parties mistaken as to an essential fact -> Agreement is void.`,
+      `Mistake of Law (Sec. 21): Ignorance of Indian law is no excuse (not voidable); mistake of foreign law is treated as mistake of fact (void).`,
+      `Unilateral Mistake (Sec. 22): Mistake of one party as to fact does not render contract voidable (unless identity or nature is vitiated by fraud).`
+    ],
+    illustrations: [
+      `A agrees to sell cargo shipped from England to Bombay; cargo was already lost at sea unknown to both — agreement is void (Sec. 20).`,
+      `Person overstays visa unaware of Immigration Act provisions — cannot plead mistake of law (Grant v. Borg).`
+    ],
+    cases: [`Phillips v. Brooks Ltd.`, `Grant v. Borg`, `State of Maharashtra v. Mayer Hans George`],
+    detailedNotes: `While coercion, fraud, undue influence, and misrepresentation make a contract voidable, a bilateral mistake under Section 20 destroys consensus ad idem completely and makes the agreement void ab initio. For Section 20 to operate: (1) both parties must be mistaken, (2) mistake must be of fact, and (3) the fact must be essential to the agreement (e.g., existence or title of subject matter). Under Section 21, mistake of law in force in India provides no relief, whereas foreign law is treated as a fact.`,
+    examOutline: `Contrast Sec. 20 (bilateral fact -> void), Sec. 21 (Indian law -> valid; foreign law -> void), and Sec. 22 (unilateral fact -> not voidable). Include statutory illustrations.`,
+    revisionPoints: [
+      `Sec. 20: Both parties + essential fact = Void.`,
+      `Sec. 21: Indian law mistake = Valid; Foreign law mistake = Like fact (Void if mutual).`,
+      `Sec. 22: One party's mistake = Contract not voidable.`
+    ]
+  },
+  {
+    id: `t7`,
+    unit: `Unit VIII`,
+    priority: 1,
+    title: `Void Agreements and Voidable Contracts`,
+    sections: `Secs. 2(g), 2(i), 19, 19A, 24–30, 56, 64, 65 · ICA, 1872`,
+    summary: `A void agreement has no legal effect from the start (Sec. 2(g)); a voidable contract is valid until rescinded by the aggrieved party (Sec. 2(i)).`,
+    essentials: [
+      `Void Agreement (Sec. 2(g)): Unenforceable ab initio; creates no rights or obligations; third parties acquire no title.`,
+      `Voidable Contract (Sec. 2(i)): Enforceable at option of aggrieved party due to flawed consent (Secs. 19, 19A) or breach/prevention (Secs. 39, 53, 55).`,
+      `Expressly Declared Void Agreements: Unlawful part (24), Without consideration (25), Restraint of marriage (26), trade (27), legal proceedings (28), Uncertainty (29), Wagering (30), Impossible acts (56).`,
+      `Rescission of voidable contract must occur within reasonable time; benefits must be restored (Sec. 64).`
+    ],
+    illustrations: [
+      `Agreement to pay ₹50,000 for smuggling goods — void ab initio.`,
+      `Contract signed under threat of physical harm — voidable at coerced party's option.`
+    ],
+    cases: [`Madhub Chander v. Raj Coomar`, `Nordenfelt v. Maxim`, `Chandra v. Parsullah`],
+    detailedNotes: `Distinguishing void agreements from voidable contracts is fundamental in Contract-I. A void agreement is a legal nullity from inception (or becomes void upon supervening impossibility under Sec. 2(j)), whereas a voidable contract remains binding unless affirmed or rescinded within a reasonable time. Upon rescission under Section 64, future obligations cease and benefits received must be restored.`,
+    examOutline: `Define Sec. 2(g) and Sec. 2(i). Present a clear comparison table (validity, cause, third-party rights, damages, restitution), then summarize Sections 24–30.`,
+    revisionPoints: [
+      `Sec. 2(g): Void = dead from birth; Sec. 2(i): Voidable = valid unless avoided.`,
+      `Expressly void categories span Secs. 24 to 30 and Sec. 56.`,
+      `Sec. 64 mandates restoration of benefits on rescinding a voidable contract.`
+    ]
+  },
+  {
+    id: `t8`,
+    unit: `Unit X`,
+    priority: 1,
+    title: `Quasi-Contracts (Obligations Resembling Contracts)`,
+    sections: `Secs. 68–72 · ICA, 1872`,
+    summary: `Implied-in-law obligations imposed by courts to prevent unjust enrichment even where no mutual agreement exists.`,
+    essentials: [
+      `Sec. 68: Supply of necessaries to incapable person (minor/lunatic) — reimbursement from estate only.`,
+      `Sec. 69: Payment by an interested person of money another is legally bound to pay.`,
+      `Sec. 70: Non-gratuitous lawful act/delivery enjoyed by another — obligation to compensate.`,
+      `Sec. 71: Finder of goods incurs responsibilities of a bailee (safe custody, reasonable care).`,
+      `Sec. 72: Liability of person receiving money or goods by mistake or under coercion (Sales Tax refund cases).`
+    ],
+    illustrations: [
+      `A pays overdue municipal taxes to save a mill he contracted to buy from distress sale — A recovers from seller (Sec. 69).`,
+      `Firm pays ultra vires sales tax by mistake of law — recoverable from State under Sec. 72 (STO v. Kanhaiya Lal).`
+    ],
+    cases: [`Moses v. Macferlan`, `State of MP v. Bhailal Bhai (1964)`, `Sales Tax Officer v. Kanhaiya Lal Sara`, `Sarbijit Singh v. Harbhajan Singh`],
+    detailedNotes: `Quasi-contracts derive from equity and Lord Mansfield's principle against unjust enrichment in Moses v. Macferlan. Unlike true contracts, they lack offer, acceptance, and mutual consent, and obligations are imposed by law (Sections 68–72) in personam. Remedies include restitution, compensatory damages from the estate/recipient, and equitable relief.`,
+    examOutline: `Explain unjust enrichment (Moses v. Macferlan), distinguish Contract vs Quasi-Contract, and analyze Sections 68 through 72 with illustrations and Bhailal Bhai / Kanhaiya Lal cases.`,
+    revisionPoints: [
+      `Basis: Nemo debet locupletari ex aliena jactura (no unjust enrichment).`,
+      `Secs. 68–72: Necessaries, Interested Payer, Non-gratuitous Act, Finder, Mistake/Coercion.`,
+      `Sec. 72 covers both mistake of fact and mistake of law.`
+    ]
+  },
+  {
+    id: `t9`,
+    unit: `Unit VIII & IX`,
+    priority: 1,
+    title: `Wagering Agreements`,
+    sections: `Sec. 30 · ICA, 1872`,
+    summary: `An agreement between two parties to pay money or money's worth upon the determination of an uncertain event, void under Section 30.`,
+    essentials: [
+      `Mutual chance of gain or loss depending on an uncertain event.`,
+      `Neither party has any genuine interest in the event other than winning or losing the stake.`,
+      `Neither party has control over the event.`,
+      `Void and unenforceable in India (Sec. 30); no suit lies to recover won wagers.`,
+      `Exception: Prizes/subscriptions of ₹500 or more for horse-racing.`
+    ],
+    illustrations: [
+      `A and B bet ₹5,000 on whether it will rain tomorrow or which team wins a cricket match — void under Sec. 30.`
+    ],
+    cases: [`Carlill v. Carbolic Smoke Ball Co. (distinguished general offer from wager)`, `Gherulal Parekh v. Mahadeodas Maiya (see Case Laws)`],
+    detailedNotes: `Section 30 declares agreements by way of wager void, though not illegal across India (note: collateral transactions remain enforceable except in states like Maharashtra/Gujarat where local statute renders them void; Gherulal Parekh clarifies this). A wagering agreement differs sharply from a contingent contract (Sec. 31) and insurance: in insurance, the insured has an insurable interest in avoiding loss, whereas in a wager, winning or losing the bet is the sole interest.`,
+    examOutline: `Define wager (Carlill test), list essential elements, state legal consequences under Sec. 30, and provide a comparative table contrasting Wagering Agreements with Contingent Contracts.`,
+    revisionPoints: [
+      `Sec. 30: Wagering agreements are void (not inherently illegal under ICA).`,
+      `Key test: No interest beyond winning/losing.`,
+      `All wagers are structurally contingent, but not all contingent contracts are wagers.`
+    ]
+  },
+  {
+    id: `t10`,
+    unit: `Unit III`,
+    priority: 2,
+    title: `Doctrine of Privity of Contract and Exceptions`,
+    sections: `Secs. 2(d), 2(h) · ICA, 1872`,
+    summary: `Only parties to a contract can sue or be sued upon it; a stranger to the contract cannot enforce it even if made for their benefit.`,
+    essentials: [
+      `Privity of Contract (stranger to contract cannot sue) vs Privity of Consideration (Indian law allows stranger to consideration to sue under Sec. 2(d)).`,
+      `English position: Tweddle v. Atkinson; Dunlop Tyre Co. v. Selfridge Ltd.`,
+      `Indian affirmation: M.C. Chacko v. State Bank of Travancore; K.P.M. Builders v. NHAI.`,
+      `7 Recognized Exceptions: Trust beneficiaries, Marriage settlement/HUF partition for females, Assignee of contract, Charge on immovable property, Estoppel/Acknowledgement, Agency.`
+    ],
+    illustrations: [
+      `Mother gifts land to daughter directing her to pay annuity to uncle; daughter executes deed in uncle's favour — uncle can sue as Sec. 2(d) permits third-party consideration (Chinaya v. Ramayya).`,
+      `Father-in-law contracts with bride's father to pay ₹500/month kharch-e-pandan charged on property — bride could sue in equity (Nawab Khawaja Muhammad Khan).`
+    ],
+    cases: [`Tweddle v. Atkinson`, `Dunlop Tyre Co. v. Selfridge`, `M.C. Chacko v. SBT`, `K.P.M. Builders v. NHAI`, `Chinaya v. Ramayya`, `Nawab Khawaja Muhammad Khan v. Hussaini Begum`, `Dutton v. Poole`],
+    detailedNotes: `Privity of contract establishes a mutual legal bond restricted to contracting parties. However, Indian courts recognized equitable exceptions early on (Khawaja Muhammad Khan) to prevent injustice in family settlements, trusts, and charges on property. Keep distinct: a stranger to *consideration* can sue in India (Chinaya v. Ramayya), whereas a stranger to the *contract* generally cannot unless falling under one of the seven exceptions.`,
+    examOutline: `State the general rule (Tweddle, Dunlop, M.C. Chacko), contrast Privity of Contract vs Privity of Consideration (Chinaya), and detail all 7 exceptions with Khawaja Muhammad Khan.`,
+    revisionPoints: [
+      `General rule: Stranger to contract cannot sue.`,
+      `Sec. 2(d) rule: Stranger to consideration CAN sue in India.`,
+      `Key exceptions: Trust, Marriage/HUF settlement, Charge on property, Assignment, Estoppel, Agency.`
+    ]
+  },
+  {
+    id: `t11`,
+    unit: `Unit IX`,
+    priority: 2,
+    title: `Contingent Contracts`,
+    sections: `Secs. 31–36 · ICA, 1872`,
+    summary: `A contract to do or not to do something if some event, collateral to such contract, does or does not happen.`,
+    essentials: [
+      `Valid underlying base contract must exist.`,
+      `Triggering event must be uncertain, possible, and collateral (external) to main obligation.`,
+      `Must not depend solely on promisor's whim/discretion.`,
+      `Sec. 32: Happening of event -> enforceable when event happens; void if impossible.`,
+      `Sec. 33: Non-happening -> enforceable when event becomes impossible.`,
+      `Sec. 34: Conduct of living person -> void if person's act makes event impossible.`,
+      `Sec. 35: Fixed time happening / non-happening; Sec. 36: Impossible event -> void ab initio.`
+    ],
+    illustrations: [
+      `A promises to pay B ₹10,000 if B's house burns down — contingent contract (Sec. 31).`,
+      `A promises ₹5,000 if the sun rises in the west — void ab initio (Sec. 36).`
+    ],
+    cases: [`Frost v. Knight (1872)`, `Harbaksh Singh Gill v. Ram Rattan (1988)`, `Nemi Chand v. Harak Chand (1965)`, `Nandkishore Lalbhai v. New Era Fabrics (2015)`],
+    detailedNotes: `Contingent contracts allocate commercial risk across insurance, real estate financing, M&A regulatory clearances, and milestone payments. Unlike absolute contracts, performance is suspended until the collateral trigger resolves. In Nandkishore Lalbhai (2015), non-fulfilment of union and authority approvals prevented enforcement against the seller. In Harbaksh Singh Gill (1988), an unconditional obligation was held absolute, not contingent.`,
+    examOutline: `Quote Sec. 31, explain 5 essentials, systematically walk through enforcement rules in Secs. 32–36 with illustrations, and cite Nandkishore Lalbhai and Nemi Chand.`,
+    revisionPoints: [
+      `Sec. 31: Collateral uncertain event (not consideration itself).`,
+      `Secs. 32–36 govern happening, non-happening, human conduct, fixed-time, and impossible events.`,
+      `Applications: Insurance, real estate contingencies, M&A clearances.`
+    ]
+  },
+  {
+    id: `t12`,
+    unit: `Unit XI`,
+    priority: 2,
+    title: `Discharge of Contract`,
+    sections: `Secs. 37–67 · ICA, 1872`,
+    summary: `Termination of the contractual relationship whereby rights, duties, and obligations of the parties come to an end.`,
+    essentials: [
+      `By Performance (Actual performance or valid Tender / Attempted performance).`,
+      `By Mutual Agreement (Sec. 62–63: Novation, Alteration, Rescission, Remission, Waiver, Merger).`,
+      `By Supervening Impossibility / Frustration (Sec. 56).`,
+      `By Breach of Contract (Actual breach or Anticipatory breach under Sec. 39).`,
+      `By Operation of Law (Death in personal skill contracts, Insolvency, Merger, Unauthorised material alteration).`,
+      `By Lapse of Time (Limitation Act, 1963 bars civil remedy).`
+    ],
+    illustrations: [
+      `Promisor tenders goods genuinely at agreed time and place; promisee refuses — promisor is discharged.`,
+      `Lessee buys rented property — lease rights merge into ownership (discharge by merger).`
+    ],
+    cases: [`Manohur Koyal v. Thakur Das (1888)`, `United India Insurance v. M.K.J. Corp (1996)`, `Gopala v. Venkata`],
+    detailedNotes: `Discharge ends contractual liability subject to accrued rights or remedies for breach. Attempted performance (tender) protects an honest promisor from liability when the promisee unjustifiably refuses performance. Personal-skill contracts terminate on death, whereas non-personal obligations pass to legal representatives.`,
+    examOutline: `Define discharge of contract and classify all 7 modes clearly with statutory sections (Secs. 39, 56, 62, 63) and brief examples for each.`,
+    revisionPoints: [
+      `7 modes: Performance, Tender, Mutual Agreement, Breach, Operation of Law, Lapse of Time, Frustration.`,
+      `Personal-skill contracts end at death; others pass to legal representatives.`
+    ]
+  },
+  {
+    id: `t13`,
+    unit: `Unit XI`,
+    priority: 2,
+    title: `Frustration and Supervening Impossibility`,
+    sections: `Sec. 56 · ICA, 1872`,
+    summary: `A contract valid when made becomes void when an unforeseen supervening event makes performance impossible or unlawful.`,
+    essentials: [
+      `Pre-contractual impossibility (Sec. 56(1)): Void ab initio (promisor must compensate if only promisor knew under Sec. 56(3)).`,
+      `Post-contractual impossibility (Sec. 56, para 2): Automatic discharge from date of frustrating event.`,
+      `Grounds: Destruction of subject matter, change in law, failure of pre-condition/purpose, death/incapacity for personal service, outbreak of war.`,
+      `Non-exceptions (NOT discharged): Mere difficulty, commercial impossibility/price rise (Tsakiroglou), strikes/riots without force majeure clause, failure of one of several objects.`
+    ],
+    illustrations: [
+      `Builder agrees to sell developed plots; land is requisitioned by Government during war — contract frustrated only if requisition upsets the foundation of the bargain (Satyabrata Ghosh).`
+    ],
+    cases: [`Satyabrata Ghosh v. Mugneeram Bangur (AIR 1954 SC 44)`, `Tsakiroglou & Co. v. Noblee Thorl (1962)`],
+    detailedNotes: `In Satyabrata Ghosh, the Supreme Court held that Section 56 is a positive statutory rule in India (not dependent on English "implied term" theories). "Impossible" means impracticable and useless from the object and purpose of the parties, not merely literal physical impossibility. However, courts guard contractual certainty strictly: Suez Canal closure or higher raw material costs do not frustrate a contract unless the route or cost was the sole foundation.`,
+    examOutline: `Distinguish Sec. 56(1) initial impossibility from Sec. 56(2) supervening frustration. List 5 recognized grounds, 4 exceptions, and analyze Satyabrata Ghosh in detail.`,
+    revisionPoints: [
+      `Satyabrata Ghosh: Sec. 56 covers practical impracticability that destroys contract foundation.`,
+      `Commercial hardship or Suez-type detour does NOT equal frustration.`,
+      `Frustration discharges contract automatically; benefits restored under Sec. 65.`
+    ]
+  },
+  {
+    id: `t14`,
+    unit: `Unit XI & XII`,
+    priority: 2,
+    title: `Breach of Contract and Remedies`,
+    sections: `Secs. 39, 73, 74, 75 · ICA, 1872; Specific Relief Act`,
+    summary: `Breach occurs when a party fails or refuses to perform; the aggrieved party has remedies including rescission, damages, specific performance, injunction, and quantum meruit.`,
+    essentials: [
+      `Actual Breach (at due date) vs Anticipatory Breach (Sec. 39 — repudiation or disabling act before due date).`,
+      `Anticipatory Breach options: (1) Rescind immediately and sue, OR (2) Keep contract alive (risking supervening frustration).`,
+      `Remedies: Rescission (Sec. 75), Suit for Damages (Sec. 73), Liquidated Damages/Penalty (Sec. 74), Specific Performance, Injunction, Quantum Meruit.`
+    ],
+    illustrations: [
+      `Film actress agrees to act exclusively for studio; restrained by injunction from acting elsewhere during term (Warner Bros. v. Nelson).`,
+      `Author writes part of series before publisher cancels project — recovers proportionate payment via quantum meruit (Planche v. Colburn).`
+    ],
+    cases: [`Frost v. Knight`, `Warner Bros. v. Nelson`, `Planche v. Colburn`, `Craven Ellis v. Canons Ltd.`, `Cutter v. Powell`, `Shree Hanuman Cotton Mills v. Tata Aircraft (1969)`],
+    detailedNotes: `Under Section 39, anticipatory breach empowers the innocent party to treat the contract as ended immediately or await the due date. Upon breach, Section 75 entitles a rightfully rescinding party to compensation. Quantum meruit ("as much as earned") applies quasi-contractually when a contract is discharged or void after part performance, except for indivisible lump-sum contracts left incomplete (Cutter v. Powell).`,
+    examOutline: `Define actual vs anticipatory breach (Sec. 39) with choices available. Then outline all 6 remedies under ICA and SRA with supporting cases.`,
+    revisionPoints: [
+      `Sec. 39: Repudiation before due date gives immediate right to sue or wait.`,
+      `Quantum meruit applies to divisible/wrongfully prevented work, not incomplete indivisible contracts.`,
+      `Injunction enforces negative covenants in personal service contracts (Warner Bros.).`
+    ]
+  },
+  {
+    id: `t15`,
+    unit: `Unit XII`,
+    priority: 2,
+    title: `Damages, Remoteness and Liquidated Penalty`,
+    sections: `Secs. 73, 74 · ICA, 1872`,
+    summary: `Compensation is awarded for natural or foreseen losses arising from breach, never for remote/indirect losses or as punitive windfalls.`,
+    essentials: [
+      `Two-limb rule (Hadley v. Baxendale / Sec. 73): (1) Loss arising naturally in usual course, OR (2) Loss reasonably in contemplation of both parties at contract formation.`,
+      `Remote or indirect losses are NOT recoverable.`,
+      `Damages are compensatory, not punitive; claimant has a duty to mitigate loss.`,
+      `Sec. 74: Pre-named sum (Liquidated Damages vs Penalty) — Indian courts ignore rigid English distinction and award reasonable compensation not exceeding the named amount.`
+    ],
+    illustrations: [
+      `Carrier delays broken mill crankshaft; mill shuts down — normal wages allowed, special lost profits disallowed as carrier lacked notice of no spare shaft (Hadley v. Baxendale).`,
+      `Exorbitant enhanced interest rate upon default treated as penalty; only reasonable compensation awarded (Mackintosh v. Crow).`
+    ],
+    cases: [`Hadley v. Baxendale (1854)`, `Mackintosh v. Crow (1883)`, `Shree Hanuman Cotton Mills (1969)`, `Fateh Chand v. Balkishan Das (see Case Laws)`],
+    detailedNotes: `Section 73 codifies Hadley v. Baxendale: general damages require no special notice, whereas special damages require communication of special circumstances when contracting. Section 74 unifies liquidated damages and penalties: whether a sum is a genuine pre-estimate or a penalty in terrorem, the court awards reasonable compensation capped at the stipulated figure. Earnest money may be forfeited if reasonable (Shree Hanuman Cotton Mills).`,
+    examOutline: `State Sec. 73 and the two limbs of Hadley v. Baxendale. Discuss mitigation and non-punitive nature, then explain Sec. 74 (named sum ceiling, earnest money, and Mackintosh v. Crow).`,
+    revisionPoints: [
+      `Hadley v. Baxendale: Natural course OR foreseeable contemplation -> recoverable; remote -> barred.`,
+      `Sec. 74: Reasonable compensation <= stipulated amount (no strict penalty/LD split).`,
+      `Duty to mitigate losses rests on the injured party.`
+    ]
+  },
+  {
+    id: `t16`,
+    unit: `Unit IV`,
+    priority: 2,
+    title: `Agreements Opposed to Public Policy`,
+    sections: `Sec. 23 · ICA, 1872`,
+    summary: `Any agreement whose object or consideration is regarded by the court as immoral or opposed to public policy is void.`,
+    essentials: [
+      `Based on maxim ex turpi causa non oritur actio (no action arises from illegal/immoral cause).`,
+      `Covers trading with enemy, stifling criminal prosecution, trafficking in public offices, interference with administration of justice, champerty/maintenance if extortionate, and unconscionable terms.`,
+      `Courts refuse relief to both parties when founded on illegality (Everet v. Williams).`,
+      `Cannot indirectly circumvent mandatory statutory provisions (Mannalal Khetan).`
+    ],
+    illustrations: [
+      `Two highway robbers agree to split stolen loot — suit for account dismissed with condemnation (Everet v. Williams).`,
+      `Transfer of shares violating mandatory Companies Act rules — void under Sec. 23 (Mannalal Khetan).`
+    ],
+    cases: [`Everet v. Williams (1725)`, `Mannalal Khetan v. Kedar Nath Khetan (1977)`, `Gherulal Parekh v. Mahadeodas Maiya (1959)`],
+    detailedNotes: `Under Section 23, courts do not invent new heads of public policy lightly, recognizing it as an "unruly horse," yet decisively strike down agreements that injure public welfare, bribe officials, defeat statutes, or corrupt justice. In Mannalal Khetan (1977), the Supreme Court affirmed that party consent cannot validate an agreement designed to defeat mandatory statutory law.`,
+    examOutline: `Quote Sec. 23 and ex turpi causa. Explain traditional heads of public policy, analyze Everet v. Williams and Mannalal Khetan, and note judicial caution in expanding public policy.`,
+    revisionPoints: [
+      `Sec. 23 voids agreements forbidden by law, defeating statutes, fraudulent, injurious, immoral, or against public policy.`,
+      `Mannalal Khetan: Cannot do indirectly what statute forbids directly.`
+    ]
+  },
+  {
+    id: `t17`,
+    unit: `Unit VIII`,
+    priority: 2,
+    title: `Restraint of Marriage, Trade and Legal Proceedings`,
+    sections: `Secs. 26, 27, 28 · ICA, 1872; Art. 19(1)(g) Constitution`,
+    summary: `Agreements restraining adult marriage, lawful trade/profession, or legal enforcement of rights are declared void.`,
+    essentials: [
+      `Restraint of Marriage (Sec. 26): Total or partial restraint on adult marrying is void (exception: minors).`,
+      `Restraint of Trade (Sec. 27): Both total and partial restraints void in India (Madhub Chander), protecting Art. 19(1)(g) freedom.`,
+      `Exceptions to Sec. 27: Sale of goodwill (reasonable local/time limits), Partnership Act rules, trade combinations, exclusive dealing, and during-employment secrecy clauses.`,
+      `Restraint of Legal Proceedings (Sec. 28): Agreements barring suits or curtailing limitation period void (valid arbitration clauses excepted).`
+    ],
+    illustrations: [
+      `Father pays prospective groom not to marry adult daughter — void (Sec. 26).`,
+      `Shopkeeper paid to close competing shop in a Calcutta locality — even partial geographic restraint held void (Madhub Chander).`
+    ],
+    cases: [`Madhub Chander v. Raj Coomar`, `Nordenfelt v. Maxim`, `Chandra v. Parsullah`, `Brahmaputra Tea Co. v. Scarth`],
+    detailedNotes: `While English law tests trade restraints by "reasonableness" (Nordenfelt), Indian Section 27 is stricter: every agreement restraining lawful profession, trade, or business is void to that extent, even if partial (Madhub Chander). Only statutory exceptions (goodwill sale, partnership) and narrow judicial carve-outs (restraints operative during active employment, Brahmaputra Tea Co.) survive.`,
+    examOutline: `Cover Sec. 26 (Marriage), Sec. 27 (Trade + 3 statutory/judicial exceptions), and Sec. 28 (Legal Proceedings + arbitration exception) with Madhub Chander and Nordenfelt.`,
+    revisionPoints: [
+      `Sec. 26: Marriage restraint void (except minors).`,
+      `Sec. 27: India voids even partial trade restraints; goodwill & partnership are statutory exceptions.`,
+      `Sec. 28: Cannot waive court access or shorten limitation periods; arbitration valid.`
+    ]
+  },
+  {
+    id: `t18`,
+    unit: `Unit XI`,
+    priority: 2,
+    title: `Novation, Rescission, Alteration and Remission`,
+    sections: `Secs. 62, 63 · ICA, 1872`,
+    summary: `Contracts formed by mutual consent may be substituted, altered, cancelled, or remitted by mutual consent.`,
+    essentials: [
+      `Novation (Sec. 62): Substitution of a new valid contract (same or new parties) before breach/expiry; consideration is discharge of old contract.`,
+      `Alteration (Sec. 62): Mutual change in material terms between the same parties; unilateral alteration discharges contract.`,
+      `Rescission (Sec. 62): Mutual cancellation with no new contract replacing it.`,
+      `Remission (Sec. 63): Promisee accepts lesser sum/performance, extends time, or accepts alternative satisfaction — NO fresh consideration needed in India.`
+    ],
+    illustrations: [
+      `Creditor accepts ₹6,000 in full satisfaction of ₹10,000 debt — remaining ₹4,000 discharged (Sec. 63).`,
+      `Debtor executes fresh kistibundi bond AFTER breaching original payment date — NOT novation (Manohur Koyal).`
+    ],
+    cases: [`Manohur Koyal v. Thakur Das (1888)`, `United India Insurance v. M.K.J. Corp (1996)`, `Gopala v. Venkata`],
+    detailedNotes: `Section 62 requires mutual consent of all parties and must occur before breach (Manohur Koyal). Alteration keeps the same parties while changing terms, whereas novation may introduce a third party. Section 63 departs from English "accord and satisfaction" (which demands fresh consideration for part-payment settlement) by allowing binding remission without consideration.`,
+    examOutline: `Define Sec. 62 (Novation, Alteration, Rescission) and Sec. 63 (Remission). Contrast Novation vs Alteration and Indian Sec. 63 vs English Accord & Satisfaction.`,
+    revisionPoints: [
+      `Novation must precede breach (Manohur Koyal).`,
+      `Alteration = same parties, new terms; Novation = new contract, possibly new parties.`,
+      `Sec. 63: Remission needs no consideration in India.`
+    ]
+  },
+  {
+    id: `t19`,
+    unit: `Unit VII`,
+    priority: 2,
+    title: `Standard Form Contracts`,
+    sections: `Sec. 23 · ICA, 1872; Consumer Protection Act, 2019`,
+    summary: `Pre-drafted, non-negotiable "adhesion" or "boilerplate" contracts presented on a take-it-or-leave-it basis by a party with superior bargaining power.`,
+    essentials: [
+      `Used widely in banking, insurance, telecom, and carriage for speed and uniformity.`,
+      `Valid in India if consented voluntarily, subject to protective doctrines against abuse.`,
+      `Reasonable Notice: Terms must be brought to the party's notice before/at contract formation (Road Transport Corp. v. Kirloskar).`,
+      `Reasonableness & Unconscionability: Oppressive or arbitrary liability limits are struck down under Sec. 23 (Lily White v. Munuswami).`,
+      `Contra Proferentem: Ambiguities construed strictly against the drafting party; statutory shields via Consumer Protection Act, 2019.`
+    ],
+    illustrations: [
+      `Dry cleaner prints clause capping liability at 50% of lost garment value — held unreasonable and void; full cost awarded (Lily White v. Munuswami).`
+    ],
+    cases: [`Road Transport Corp. v. Kirloskar Brothers`, `Lily White v. Munuswami`],
+    detailedNotes: `Although the ICA 1872 does not define "standard form contracts," courts police unequal bargaining power using Section 23 (unconscionability/public policy), notice requirements, implied duties of good faith, and strict construction against the drafter. Unsigned or post-contractual fine print does not bind the weaker party.`,
+    examOutline: `Define standard form/adhesion contracts, state why they are used, and explain the 5 protective doctrines (notice, unconscionability, contra proferentem, implied terms, Consumer Protection Act) with Lily White & Kirloskar.`,
+    revisionPoints: [
+      `Take-it-or-leave-it boilerplate agreements.`,
+      `Must give reasonable contemporaneous notice (Kirloskar) and reasonable terms (Lily White).`,
+      `Ambiguities are interpreted contra proferentem (against drafter).`
+    ]
+  },
+  {
+    id: `t20`,
+    unit: `Unit II`,
+    priority: 3,
+    title: `General Offer and Invitation to Offer`,
+    sections: `Secs. 2(a), 8 · ICA, 1872`,
+    summary: `A general offer is made to the public at large and accepted by performing its conditions; an invitation to offer merely invites others to make an offer.`,
+    essentials: [
+      `General Offer: Addressed to the world; contract forms with anyone who performs conditions with knowledge of the offer (Carlill; Lalman Shukla).`,
+      `Invitation to Offer (Invitation to Treat): Price tags, catalogues, advertisements, shop displays, and tenders invite proposals rather than binding the issuer (Partridge v. Crittenden).`,
+      `Test: Definite intention to be bound upon acceptance distinguishes an offer from an invitation.`
+    ],
+    illustrations: [
+      `Carbolic Smoke Ball Co. deposits £1,000 in bank and promises £100 reward — valid general offer (Carlill).`,
+      `Magazine ad listing wild birds for sale — invitation to treat, not an unlawful offer (Partridge v. Crittenden).`
+    ],
+    cases: [`Carlill v. Carbolic Smoke Ball Co.`, `Lalman Shukla v. Gauri Dutt`, `Partridge v. Crittenden (1968)`, `Harvey v. Facey`],
+    detailedNotes: `If every shop display or ad were a binding offer, sellers with limited stock would face impossible liability to every customer (Partridge v. Crittenden). Instead, the customer makes the offer at the counter and the seller accepts. Exceptionally, an ad becomes a binding general offer when language is unequivocal and intent is objectively demonstrated, as in Carlill.`,
+    examOutline: `Define General Offer (Carlill) vs Specific Offer (Boulton v. Jones), then contrast Offer vs Invitation to Offer using Partridge v. Crittenden and shop-display reasoning.`,
+    revisionPoints: [
+      `General offer accepted by conduct/performance (Sec. 8) with prior knowledge (Lalman Shukla).`,
+      `Ads, catalogues, and shelf prices are invitations to offer.`
+    ]
+  },
+  {
+    id: `t21`,
+    unit: `Unit V`,
+    priority: 3,
+    title: `Competency and Soundness of Mind`,
+    sections: `Secs. 11, 12, 68 · ICA, 1872`,
+    summary: `A person is of sound mind if, at the time of contracting, they can understand the contract and form a rational judgment as to its effect on their interests.`,
+    essentials: [
+      `Test of Soundness (Sec. 12): Comprehension + rational judgment at the moment of contracting.`,
+      `Usually unsound, occasionally sound -> valid contracts during lucid intervals.`,
+      `Usually sound, occasionally unsound (delirium/drunkenness) -> cannot contract while unsound.`,
+      `Persons disqualified by law: Alien enemies, convicts, insolvents, foreign sovereigns (partial/total incapacity).`,
+      `Necessaries supplied to unsound person/family recoverable from property only (Sec. 68).`
+    ],
+    illustrations: [
+      `A sane man delirious from fever or heavily intoxicated cannot contract while condition lasts (Sec. 12, Ill. b).`,
+      `Lunatic asylum patient contracts during a lucid interval — valid.`
+    ],
+    cases: [`Statutory Illustrations (a)–(d) to Sec. 12`],
+    detailedNotes: `Capacity is a question of fact at the exact time of execution. Where a person is ordinarily sane, the burden of proving unsoundness at the time of contracting lies on the party challenging validity. Agreements by idiots, lunatics during unsoundness, and legally disqualified persons are void.`,
+    examOutline: `Quote Sec. 12 test, explain lucid intervals vs temporary incapacity (fever/intoxication), list legally disqualified categories, and note Sec. 68 necessaries rule.`,
+    revisionPoints: [
+      `Sec. 12 tests capacity at the time of contracting.`,
+      `Lucid intervals allow valid contracting; intoxication/delirium bars it.`
+    ]
+  },
+  {
+    id: `t22`,
+    unit: `Unit IV`,
+    priority: 3,
+    title: `Unlawful Object and Consideration`,
+    sections: `Secs. 23, 24 · ICA, 1872`,
+    summary: `Consideration is the price paid; object is the purpose. If either is unlawful under Section 23 (or partially unlawful and inseparable under Section 24), the agreement is void.`,
+    essentials: [
+      `Distinction: Consideration (quid pro quo) vs Object (purpose of agreement) — both must be lawful.`,
+      `6 Unlawful Grounds (Sec. 23): Forbidden by law, defeats statutory provisions, fraudulent, injures person/property, immoral, opposed to public policy.`,
+      `Severability (Sec. 24): Entire agreement void if unlawful part cannot be separated; lawful part survives if severable.`
+    ],
+    illustrations: [
+      `Promise to pay ₹5,00,000 for committing murder — illegal object and void.`,
+      `Sale of legal goods bundled inseparably with illegal drugs — entire agreement void (Sec. 24).`
+    ],
+    cases: [`Everet v. Williams (1725)`, `Mannalal Khetan v. Kedar Nath Khetan (1977)`],
+    detailedNotes: `A contract may have an apparently lawful consideration (e.g., cash loan) yet an unlawful object (e.g., funding an illegal act). Section 23 strikes down both, while Section 24 addresses composite considerations where part is unlawful.`,
+    examOutline: `Distinguish Consideration vs Object, list the 6 grounds of Sec. 23, explain Sec. 24 severability, and cite Everet v. Williams & Mannalal Khetan.`,
+    revisionPoints: [
+      `Both consideration and object must be lawful.`,
+      `Sec. 24 voids whole contract unless unlawful portion is clearly severable.`
+    ]
+  },
+  {
+    id: `t23`,
+    unit: `Unit V`,
+    priority: 3,
+    title: `Doctrine of Restitution`,
+    sections: `Secs. 64, 65 · ICA, 1872; Sec. 33 Specific Relief Act, 1963`,
+    summary: `Equitable restoration of benefits or property obtained under voidable, void, or minor's agreements to prevent unjust enrichment.`,
+    essentials: [
+      `Sec. 64 (Voidable contract): Rescinding party must restore benefit received.`,
+      `Sec. 65 (Discovered/becomes void): Person receiving advantage under void agreement/contract must restore or compensate.`,
+      `Minor's Restitution: Traceable goods/property obtained by age misrepresentation can be restored; cash generally not recoverable as it enforces a void loan.`,
+      `Sec. 33 SRA 1963: Court cancelling an instrument or upholding minor's defence may order restoration/compensation to the extent the estate benefited.`
+    ],
+    illustrations: [
+      `A pays B ₹1,000 to marry A's daughter C, who is already dead unknown to both — agreement void, B must repay ₹1,000 (Sec. 65).`
+    ],
+    cases: [`Mohori Bibee v. Dharmodas Ghose`, `Sinaya Pillai v. Muniswami Iyyer`],
+    detailedNotes: `While Mohori Bibee excluded Section 65 for minors (since a minor's agreement is void ab initio, not "discovered to be void"), equity and Section 33 of the Specific Relief Act, 1963 empower courts to compel minors to restore traceable property or benefits received by their estate when seeking cancellation or successfully resisting enforcement.`,
+    examOutline: `Define restitution, explain Sec. 64 and Sec. 65, and trace how Sec. 33 SRA 1963 supplements equitable restitution in minor's agreements.`,
+    revisionPoints: [
+      `Sec. 64 = rescission of voidable contract; Sec. 65 = agreement discovered/becomes void.`,
+      `Sec. 33 SRA 1963 balances equity in minor's property/estate cases.`
+    ]
+  },
+  {
+    id: `t24`,
+    unit: `Unit XII`,
+    priority: 3,
+    title: `Specific Performance and Injunctions`,
+    sections: `Specific Relief Act; Remedies for Breach`,
+    summary: `Equitable court orders compelling exact performance of contractual promises (specific performance) or restraining breach of negative terms (injunction).`,
+    essentials: [
+      `Specific Performance: Granted where monetary damages are inadequate (e.g., unique property/land).`,
+      `Discretionary and NOT granted for contracts of personal service/skill or requiring continuous court supervision.`,
+      `Injunction: Restrains breach of a negative covenant even inside a personal service contract (Warner Bros. v. Nelson).`
+    ],
+    illustrations: [
+      `Film actress contracted exclusively with studio; court refused specific performance to force acting, but issued injunction barring work for rival studio (Warner Bros. v. Nelson).`
+    ],
+    cases: [`Warner Bros. v. Nelson`],
+    detailedNotes: `Specific performance ensures the promisee receives the exact bargained-for performance when damages cannot adequately compensate. Courts avoid forcing involuntary personal service, relying instead on negative injunctions to uphold exclusivity terms without compelling personal labour.`,
+    examOutline: `Define Specific Performance and Injunction, state when damages are inadequate, explain the personal-service bar, and illustrate with Warner Bros. v. Nelson.`,
+    revisionPoints: [
+      `Granted when money damages are inadequate.`,
+      `No specific performance for personal services, but negative covenants enforceable via injunction.`
+    ]
+  },
+  {
+    id: `t25`,
+    unit: `Unit XIII`,
+    priority: 3,
+    title: `E-Contracts and Section 10-A of IT Act, 2000`,
+    sections: `Sec. 10-A IT Act, 2000 (2008 Amendment); Secs. 65A, 65B, 85A–C, 88A–B, 90A Indian Evidence Act`,
+    summary: `Online/digital contracts formed between Originator and Addressee are legally valid and cannot be denied enforceability solely because electronic form was used.`,
+    essentials: [
+      `Parties: Originator (sends/stores/transmits) and Addressee (intended recipient).`,
+      `Must satisfy all ICA Sec. 10 essentials (offer, acceptance, consideration, capacity, free consent, lawful object).`,
+      `Types: Shrink-wrap (software license on install/open), Click-wrap ("I Accept" button/checkbox), Browser-wrap (hyperlink terms), EDI (B2B), Email/WhatsApp.`,
+      `Sec. 10-A IT Act: Communication/revocation of proposals & acceptances in electronic form shall not be deemed unenforceable solely for electronic medium.`,
+      `Evidentiary backing: Secs. 65A & 65B (admissibility of electronic records), 85A–C, 88A–B Evidence Act.`
+    ],
+    illustrations: [
+      `Commercial contract concluded via exchange of emails upheld as valid and binding (Trimex International v. Vedanta Aluminium).`,
+      `Negotiations and agreements via email and WhatsApp enforceable when minimum contract requirements are met (Ambalal Sarabhai).`
+    ],
+    cases: [`Trimex International FZE v. Vedanta Aluminium Ltd.`, `State of Delhi v. Mohd. Afzal`, `Ambalal Sarabhai Enterprises v. KS Infraspace LLP`],
+    detailedNotes: `E-contracts combine the substantive rules of the Indian Contract Act, 1872 with statutory validation under Section 10-A of the Information Technology Act, 2000 (inserted by the 2008 Amendment) and evidentiary admissibility under Sections 65A–65B of the Indian Evidence Act. Note: while the study text notes debates over US vs Indian website-wrap treatment, Supreme Court precedent (Trimex; Ambalal Sarabhai) strongly validates email and electronic message contracts.`,
+    examOutline: `Define E-Contract, Originator/Addressee, ICA essentials, 5 types (Shrink/Click/Browser-wrap, EDI, Email), Sec. 10-A IT Act, Evidence Act sections (65A/65B), and Trimex/Ambalal cases.`,
+    revisionPoints: [
+      `Sec. 10-A IT Act: Electronic medium alone never invalidates contract formation.`,
+      `Click-wrap (explicit click) > Browser-wrap (hyperlink notice).`,
+      `Trimex & Ambalal Sarabhai validate email/WhatsApp contracts in India.`
+    ]
+  },
+  {
+    id: `t26`,
+    unit: `Units I–VIII`,
+    priority: 3,
+    title: `Important Definitions under the Indian Contract Act, 1872`,
+    sections: `Sec. 2(a)–(j) · ICA, 1872`,
+    summary: `Master key statutory definitions in Section 2 that anchor every answer in Contract-I.`,
+    essentials: [
+      `Sec. 2(a) Proposal/Offer: Willingness to do/abstain to obtain assent.`,
+      `Sec. 2(b) Promise/Acceptance: Proposal when accepted becomes a promise.`,
+      `Sec. 2(c) Promisor & Promisee: Person making proposal vs person accepting.`,
+      `Sec. 2(d) Consideration: Act/abstinence/promise at desire of promisor.`,
+      `Sec. 2(e) Agreement: Every promise and set of promises forming consideration for each other.`,
+      `Sec. 2(g) Void Agreement: Agreement not enforceable by law.`,
+      `Sec. 2(h) Contract: Agreement enforceable by law.`,
+      `Sec. 2(i) Voidable Contract: Enforceable at option of one or more parties, not the other(s).`,
+      `Sec. 2(j) Void Contract: Contract which ceases to be enforceable by law becomes void.`
+    ],
+    illustrations: [
+      `Proposal 2(a) + Acceptance 2(b) = Promise -> + Consideration 2(d) = Agreement 2(e) -> + Enforceability Sec. 10 = Contract 2(h).`
+    ],
+    cases: [`Cited across Units I–VIII`],
+    detailedNotes: `Examiners in CCSU LLB papers award reliable marks for accurate statutory sub-clauses. Distinguishing 2(g) (void agreement — void from inception) from 2(j) (void contract — valid initially, later ceases to be enforceable, e.g. frustration under Sec. 56) prevents common conceptual errors.`,
+    examOutline: `Present Section 2(a) to 2(j) sequentially as a crisp statutory progression formula from Proposal to Contract and Void/Voidable status.`,
+    revisionPoints: [
+      `2(a) Offer -> 2(b) Promise -> 2(d) Consideration -> 2(e) Agreement -> 2(h) Contract.`,
+      `2(g) = Void ab initio; 2(i) = Voidable; 2(j) = Becomes void later.`
+    ]
+  }
+];
+
+const TOP10_QUESTIONS = [
+  {
+    rank: 1,
+    title: `Essentials of a valid contract`,
+    topicId: `t1`,
+    sections: `Secs. 2(e), 2(h), 10`,
+    sourceTag: ` Unit I Q1–Q2`,
+    answer: `A contract under Section 2(h) is an agreement enforceable by law. Under Section 10, every valid contract requires: (1) Offer and absolute Acceptance (consensus ad idem); (2) Intention to create legal relations (Balfour v. Balfour); (3) Lawful Consideration (Sec. 2(d)); (4) Competency of parties (Sec. 11 — major, sound mind, not disqualified); (5) Free Consent (Sec. 14 — free from coercion, undue influence, fraud, misrepresentation, mistake); (6) Lawful Object (Sec. 23); and (7) Certainty and Possibility of Performance (Secs. 29, 56).`
+  },
+  {
+    rank: 2,
+    title: `Offer and acceptance (including communication & revocation)`,
+    topicId: `t2`,
+    sections: `Secs. 2(a), 2(b), 4–7`,
+    sourceTag: ` Unit II Q1–Q5`,
+    answer: `Proposal (Sec. 2(a)) must express clear willingness to be bound, be communicated (Lalman Shukla), and be distinguished from invitation to offer (Partridge v. Crittenden). Acceptance (Sec. 2(b)) must be unconditional (Hyde v. Wrench), communicated (Felthouse v. Bindley), and in the prescribed mode (Sec. 7). Under Sec. 4, postal acceptance binds the proposer upon posting (Adams v. Lindsell), whereas instantaneous acceptance binds upon receipt (Bhagwandas Kedia). Revocation (Sec. 5) must occur before communication completes; offers lapse under Sec. 6.`
+  },
+  {
+    rank: 3,
+    title: `Minor's agreement and contractual capacity`,
+    topicId: `t4`,
+    sections: `Secs. 11, 12, 68; Sec. 33 SRA`,
+    sourceTag: ` Unit V Q1–Q5`,
+    answer: `Under Sec. 11 and the Indian Majority Act, a minor (under 18) lacks contractual capacity. In Mohori Bibee v. Dharmodas Ghose, the Privy Council held a minor's agreement void ab initio. Consequently: no estoppel applies against a minor; no ratification on attaining majority is valid; a minor can be a beneficiary; and under Sec. 68, suppliers of necessaries recover only from the minor's property/estate, never personally. Under Sec. 33 of the Specific Relief Act, 1963, traceable property or estate benefits may be restored equitably.`
+  },
+  {
+    rank: 4,
+    title: `Consideration and its exceptions`,
+    topicId: `t3`,
+    sections: `Secs. 2(d), 25`,
+    sourceTag: ` Unit III Q1, Q3, Q4`,
+    answer: `Consideration (Sec. 2(d)) is quid pro quo—an act, abstinence, or promise at the desire of the promisor (Durga Prasad v. Baldeo). It may move from the promisee or any other person (Chinaya v. Ramayya), be past, present, or future, need not be adequate, and must be real and lawful. General rule: "No consideration, no contract" (Sec. 25), subject to statutory exceptions: (1) Natural love and affection in writing and registered between near relations (Rajlusmi Dabee); (2) Compensation for past voluntary service; (3) Written signed promise to pay time-barred debt; plus completed gifts and agency.`
+  },
+  {
+    rank: 5,
+    title: `Free consent: coercion, undue influence, fraud and misrepresentation`,
+    topicId: `t5`,
+    sections: `Secs. 13–19A`,
+    sourceTag: ` Unit VI Q1–Q3`,
+    answer: `Consent (Sec. 13) is free (Sec. 14) when untainted by Coercion (Sec. 15 — IPC-forbidden act/threat or property detention, Chikkam Ammiraju), Undue Influence (Sec. 16 — dominating will for unfair advantage, Lakshmi Amma), Fraud (Sec. 17 — intentional deception or reckless falsehood, Derry v. Peek), Misrepresentation (Sec. 18 — innocent misstatement), or Mistake (Secs. 20–22). Coercion, undue influence, fraud, and misrepresentation render the contract voidable at the aggrieved party's option (Secs. 19, 19A); fraud additionally enables damages.`
+  },
+  {
+    rank: 6,
+    title: `Void and voidable agreements`,
+    topicId: `t7`,
+    sections: `Secs. 2(g), 2(i), 24–30, 64`,
+    sourceTag: ` Unit VIII Q1–Q3`,
+    answer: `A void agreement (Sec. 2(g)) is unenforceable from inception and confers zero rights (e.g., Sec. 24 unlawful object, Sec. 26 restraint of marriage, Sec. 27 restraint of trade, Sec. 28 restraint of legal proceedings, Sec. 29 uncertainty, Sec. 30 wager). A voidable contract (Sec. 2(i)) is valid and enforceable until rescinded by the aggrieved party (coercion, fraud, undue influence, misrepresentation, or breach under Secs. 39/53/55). Rescission under Sec. 64 releases future duties and requires restoration of benefits.`
+  },
+  {
+    rank: 7,
+    title: `Doctrine of privity of contract`,
+    topicId: `t10`,
+    sections: `Sec. 2(d) & Equity`,
+    sourceTag: ` Unit III Q2, Q5`,
+    answer: `Privity of contract holds that only contracting parties may sue or be sued (Tweddle v. Atkinson; Dunlop Tyre Co. v. Selfridge; M.C. Chacko v. SBT; K.P.M. Builders v. NHAI). Unlike English law, India distinguishes privity of consideration (Chinaya v. Ramayya). Key exceptions allowing a stranger to sue: (a) Trust beneficiaries, (b) Marriage settlement/HUF partition for female maintenance (Nawab Khawaja Muhammad Khan), (c) Assignees, (d) Charge on immovable property, (e) Estoppel/acknowledgement, and (f) Agency.`
+  },
+  {
+    rank: 8,
+    title: `Wagering and contingent agreements`,
+    topicId: `t9`,
+    sections: `Secs. 30, 31–36`,
+    sourceTag: ` Unit VIII Q4 & Unit IX Q2`,
+    answer: `A wagering agreement (Sec. 30) is a mutual bet on an uncertain event where neither party has any interest beyond winning or losing; it is void and unenforceable. A contingent contract (Sec. 31) is a valid contract to do or not to do something if a collateral uncertain event happens or does not happen (e.g., insurance, milestone deals). Secs. 32–36 govern enforcement on happening, non-happening, conduct of living persons, fixed timeframes, and impossibility (Nandkishore Lalbhai).`
+  },
+  {
+    rank: 9,
+    title: `Quasi-contracts (relations resembling contracts)`,
+    topicId: `t8`,
+    sections: `Secs. 68–72`,
+    sourceTag: ` Unit X Q1–Q5`,
+    answer: `Quasi-contracts are obligations imposed by law to prevent unjust enrichment (Moses v. Macferlan) without mutual agreement. Five statutory categories: Sec. 68 (necessaries supplied to incapable persons — estate liability), Sec. 69 (payment by interested person of another's legal debt), Sec. 70 (non-gratuitous lawful act/goods enjoyed), Sec. 71 (finder of goods owes bailee's duties), and Sec. 72 (repayment of money/goods delivered by mistake or coercion — Bhailal Bhai; Kanhaiya Lal).`
+  },
+  {
+    rank: 10,
+    title: `Discharge, frustration and breach of contract; remedies and damages`,
+    topicId: `t13`,
+    sections: `Secs. 39, 56, 62–63, 73–75`,
+    sourceTag: ` Unit XI & XII Q1–Q5`,
+    answer: `Contracts discharge by performance/tender, mutual agreement (Sec. 62–63: novation, alteration, rescission, remission), lapse of time, operation of law, breach (actual or anticipatory under Sec. 39), and frustration (Sec. 56). Under Satyabrata Ghosh, supervening impracticability destroying the contract's foundation discharges it automatically, excluding mere commercial hardship (Tsakiroglou). Breach remedies include rescission (Sec. 75), damages for natural/foreseen loss excluding remote losses (Sec. 73; Hadley v. Baxendale), reasonable compensation up to named sum (Sec. 74), specific performance, injunction (Warner Bros.), and quantum meruit.`
+  }
+];
+
+const QUESTION_BANK = {
+  m4: [
+    {
+      q: `1. Distinguish between an Offer and an Invitation to Offer.`,
+      tag: `Unit II ·  Q4`,
+      ans: `An offer (Sec. 2(a)) is a definite proposal made with the intention of creating a binding legal obligation immediately upon acceptance (e.g., Carlill v. Carbolic Smoke Ball Co.). An invitation to offer (invitation to treat) merely invites the other party to make an offer, without binding the issuer—such as price lists, shop displays, catalogues, and general advertisements (Partridge v. Crittenden). When a customer selects goods and presents them at the counter, the customer makes the offer and the seller accepts or rejects it.`
+    },
+    {
+      q: `2. What is a Cross Offer and a Counter Offer?`,
+      tag: `Unit II · Core Concept`,
+      ans: `A cross offer occurs when two parties simultaneously and independently send identical offers to each other on the same subject matter in ignorance of the other's offer (Tinn v. Hoffman). Cross offers create no binding contract because neither party accepted the other's proposal. A counter offer occurs when an offeree modifies, adds, or deletes terms while responding to an offer. Under the mirror-image rule, a counter offer rejects and extinguishes the original offer, creating a new proposal (Hyde v. Wrench).`
+    },
+    {
+      q: `3. Explain "Consideration need not be adequate."`,
+      tag: `Unit III · Sec. 25 Expl. 2`,
+      ans: `Under Explanation 2 to Section 25 of the Indian Contract Act, an agreement to which the promisor's consent is freely given is not void merely because the consideration is inadequate. Consideration only needs to have some real value in the eyes of law (e.g., selling a horse worth ₹1,000 for ₹10 with free consent is valid). Courts do not repair bad bargains. However, gross inadequacy may be considered by the court as evidence when determining whether consent was genuinely free or induced by coercion, fraud, or undue influence.`
+    },
+    {
+      q: `4. Write a short note on Necessaries supplied to a Minor (Sec. 68).`,
+      tag: `Unit V & X · Sec. 68`,
+      ans: `Although a minor's agreement is void ab initio (Mohori Bibee), Section 68 creates a quasi-contractual right of reimbursement. Any person who supplies a minor (or anyone the minor is legally bound to support) with "necessaries suited to his condition in life" is entitled to reimbursement from the minor's property or estate. Necessaries include goods and essential services (food, shelter, education, medical/legal aid), excluding luxuries, provided the minor lacks an adequate supply. Crucially, no personal liability attaches to the minor (Sarbijit Singh v. Harbhajan Singh).`
+    },
+    {
+      q: `5. When does Mere Silence amount to Fraud?`,
+      tag: `Unit VI · Sec. 17 Expl.`,
+      ans: `Under the Explanation to Section 17, mere silence as to facts likely to affect the willingness of a person to contract is generally not fraud (Keates v. Lord Cadogan). However, silence becomes fraud in four recognized situations: (1) where there is a legal or fiduciary duty to speak; (2) where silence is, in itself, equivalent to speech; (3) where half-truths are stated that mislead by omission; and (4) where circumstances change between representation and contract formation without disclosure.`
+    },
+    {
+      q: `6. Distinguish between Mistake of Fact and Mistake of Law.`,
+      tag: `Unit VI · Secs. 20–22`,
+      ans: `Under Section 20, where both parties to an agreement are under a mistake as to a matter of fact essential to the agreement, the agreement is void (e.g., goods already lost at sea). Unilateral mistake of fact (Sec. 22) does not make the contract voidable. Conversely, under Section 21, a contract is not voidable merely because it was caused by a mistake as to any law in force in India (ignorantia juris non excusat; Grant v. Borg). However, a mistake as to a foreign law has the same effect as a mistake of fact.`
+    },
+    {
+      q: `7. Explain Agreements in Restraint of Marriage (Sec. 26).`,
+      tag: `Unit VIII · Sec. 26`,
+      ans: `Section 26 of the Indian Contract Act declares every agreement in restraint of the marriage of any person, other than a minor, to be void. The provision safeguards the personal freedom of adults to marry without unlawful financial or contractual interference. Both total and partial restraints on adult marriage are void—for instance, paying a prospective groom to refrain from marrying an adult daughter. Restraints concerning minors are excluded, and agreements merely imposing penalties on widow remarriage without directly barring marriage have generally not been treated as restraints.`
+    },
+    {
+      q: `8. What is Quantum Meruit?`,
+      tag: `Unit XII · Quasi-contractual Remedy`,
+      ans: `Quantum meruit literally means "as much as earned" or payment in proportion to work done. It is a quasi-contractual remedy available when a contract is discharged or becomes void after part performance. For instance, where one party prevents completion or cancels an instalment contract midway, the performing party can recover reasonable value for work done (Planche v. Colburn; Craven Ellis v. Canons Ltd.). However, in an indivisible lump-sum contract left incomplete by the performer, quantum meruit cannot be claimed (Cutter v. Powell).`
+    },
+    {
+      q: `9. Distinguish between Novation and Alteration (Sec. 62).`,
+      tag: `Unit XI · Sec. 62`,
+      ans: `Both novation and alteration discharge the original contract by mutual agreement under Section 62, but differ in scope. In novation, an entirely new valid contract is substituted for the existing one, and the parties may remain the same or include a new third party; novation must occur before breach (Manohur Koyal v. Thakur Das). In alteration, the contracting parties remain identical and only one or more material terms of the existing contract are modified by mutual consent. Unauthorised material alteration discharges the contract.`
+    },
+    {
+      q: `10. Explain Click-wrap and Browser-wrap E-Contracts.`,
+      tag: `Unit XIII · IT Act Sec. 10-A`,
+      ans: `Click-wrap and browser-wrap are website-based e-contracts validated in principle alongside Section 10-A of the Information Technology Act, 2000. In a click-wrap e-contract, the user must actively manifest assent to pre-displayed terms and conditions—typically by clicking an "I Accept" button or checking a consent box—before proceeding; breach triggers contractual liability. In a browser-wrap e-contract, terms reside on a separate webpage accessible via a hyperlink, and consent is gathered through navigation or acceptance on that page.`
+    }
+  ],
+  m10: [
+    {
+      q: `1. "All contracts are agreements, but all agreements are not contracts." Discuss with essential elements.`,
+      tag: `Unit I ·  Q2`,
+      ans: `Section 2(e) defines an agreement as every promise and every set of promises forming consideration for each other, whereas Section 2(h) defines a contract as an agreement enforceable by law. Consequently, agreements is the wider genus and contracts are its legally enforceable species. Social, domestic, or illegal agreements fail enforceability and never become contracts (Balfour v. Balfour).\n\nUnder Section 10 of the Indian Contract Act, 1872, an agreement becomes a valid contract only when it satisfies these essentials: (1) Offer and unconditional Acceptance (Secs. 2(a)–(b)); (2) Intention to create legal relations; (3) Lawful Consideration (Sec. 2(d)); (4) Competency of Parties (Sec. 11 — 18+ years, sound mind under Sec. 12, not disqualified); (5) Free Consent (Sec. 14 — free from coercion, undue influence, fraud, misrepresentation, mistake); (6) Lawful Object (Sec. 23 — not illegal, immoral, or opposed to public policy); and (7) Certainty and Possibility of Performance (Secs. 29, 56). Absence of any element renders the agreement void, voidable, or unenforceable.`
+    },
+    {
+      q: `2. Explain the rules regarding Communication of Proposal, Acceptance and Revocation (Secs. 3–5).`,
+      tag: `Unit II ·  Q3`,
+      ans: `Sections 3 to 5 of the Indian Contract Act govern how contractual intent becomes legally effective across distance and time.\n\nCommunication of Proposal (Sec. 4): Complete only when it comes to the knowledge of the person to whom it is made. Performance in ignorance of an offer forms no contract (Lalman Shukla v. Gauri Dutt).\n\nCommunication of Acceptance (Sec. 4): Split asymmetrically for postal convenience. As against the proposer, acceptance is complete when put in a course of transmission so as to be out of the acceptor's power (posting the letter—Adams v. Lindsell; Household Fire Insurance). As against the acceptor, it is complete only when it comes to the proposer's knowledge. For instantaneous media (telephone/email), the Supreme Court held in Bhagwandas Goverdhandas Kedia that acceptance is complete where and when received by the proposer.\n\nRevocation (Sec. 5): A proposal may be revoked before acceptance is complete against the proposer (before posting). An acceptance may be revoked before it is complete against the acceptor (before the letter reaches the proposer, e.g., via faster telegram). Revocation must always be communicated (Nutakki Sesharatnam).`
+    },
+    {
+      q: `3. Discuss the Doctrine of Privity of Contract and its exceptions under Indian law.`,
+      tag: `Unit III ·  Q2 & Q5`,
+      ans: `The doctrine of privity of contract stipulates that only parties to a contract can enforce rights or incur liabilities under it; a third-party stranger cannot sue even if the contract benefits them (Tweddle v. Atkinson; Dunlop Tyre Co. v. Selfridge Ltd.). In India, the Supreme Court affirmed this baseline in M.C. Chacko v. State Bank of Travancore and K.P.M. Builders v. NHAI. However, Indian law distinguishes privity of consideration: under Section 2(d), consideration may move from "the promisee or any other person," allowing a stranger to consideration to sue if party to the promise (Chinaya v. Ramayya).\n\nIndian courts also enforce seven exceptions to prevent inequity: (1) Trust beneficiaries; (2) Provisions in marriage settlements or HUF partitions for female maintenance (Nawab Khawaja Muhammad Khan v. Hussaini Begum); (3) Assignees of contractual rights; (4) Beneficiaries of a charge on specific immovable property; (5) Estoppel or acknowledgement of liability; and (6) Principals enforcing contracts made via agents.`
+    },
+    {
+      q: `4. Distinguish between Fraud and Misrepresentation with statutory provisions and cases.`,
+      tag: `Unit VI ·  Q3`,
+      ans: `Both Fraud (Sec. 17) and Misrepresentation (Sec. 18) involve untrue representations of material fact that induce consent and render the contract voidable under Section 19. Yet they differ fundamentally in intention, legal nature, and remedies.\n\nUnder Section 17 and Derry v. Peek, Fraud requires a false statement made knowingly, without belief in its truth, or recklessly careless whether it be true or false, coupled with wrongful intent to deceive (including active concealment or promise made without intent to perform). Under Section 18, Misrepresentation is an innocent or negligent misstatement made bona fide without intent to deceive.\n\nKey distinctions: (1) Intention: Fraud is deliberate deceit; Misrepresentation is innocent. (2) Damages: In Fraud, the aggrieved party may both rescind and sue for damages in deceit (Ratan Lal Ahluwalia); in Misrepresentation, the primary remedy is rescission/restitution, not general damages for deceit. (3) Defense of diligence: Under Sec. 19 Exception, if the truth could be discovered with ordinary diligence, misrepresentation is not voidable, whereas active fraud remains voidable.`
+    },
+    {
+      q: `5. Explain Agreements in Restraint of Trade (Sec. 27) and its exceptions.`,
+      tag: `Unit VIII ·  Q2`,
+      ans: `Section 27 of the Indian Contract Act declares every agreement by which anyone is restrained from exercising a lawful profession, trade, or business of any kind to be void to that extent. Grounded in public interest and aligned with Article 19(1)(g) of the Constitution, Indian law is stricter than English common law: whereas Nordenfelt v. Maxim applied a "reasonableness" test, Madhub Chander v. Raj Coomar established that in India even a partial, geographically limited restraint is void unless it falls within an exception.\n\nStatutory and Judicial Exceptions: (1) Sale of Goodwill — a seller of business goodwill may agree to reasonable local and temporal limits against carrying on a similar business (Chandra v. Parsullah); (2) Partnership Agreements — partners may restrict competing business during partnership and reasonably upon dissolution/retirement under the Partnership Act; (3) Judicial carve-outs — restraints during active employment protecting trade secrets (Brahmaputra Tea Co. v. Scarth), reasonable quality-standard trade combinations, and exclusive-dealing clauses.`
+    },
+    {
+      q: `6. Define Contingent Contracts and distinguish them from Wagering Agreements.`,
+      tag: `Unit IX ·  Q2 & Q3`,
+      ans: `Section 31 defines a contingent contract as a contract to do or not to do something if some event, collateral to such contract, does or does not happen. Its essentials are: a valid base contract, a collateral and uncertain future event, possibility of occurrence, and independence from the promisor's sole discretion. Under Sections 32–36, enforceability turns on the event happening (Sec. 32), not happening (Sec. 33), third-party conduct (Sec. 34), fixed timeframes (Sec. 35), or inherent impossibility rendering it void ab initio (Sec. 36). Landmark cases include Nandkishore Lalbhai (non-fulfilment of regulatory/union approvals barred enforcement) and Nemi Chand v. Harak Chand.\n\nDistinction from Wagering Agreements (Sec. 30): (1) Enforceability — contingent contracts are valid and enforceable; wagers are void. (2) Interest — parties to a contingent contract (e.g., insurance) hold a genuine insurable/commercial interest in the outcome; wagering parties have zero interest beyond winning or losing. (3) Role of event — collateral in contingent contracts, sole subject matter in wagers.`
+    },
+    {
+      q: `7. Explain the Doctrine of Frustration under Section 56 with leading case laws.`,
+      tag: `Unit XI ·  Q2 & Q5`,
+      ans: `Section 56 addresses both initial impossibility (Sec. 56(1) — agreement to do an impossible act is void ab initio) and supervening impossibility or frustration (Sec. 56, para 2). When a valid contract becomes impossible or unlawful after formation due to events beyond the parties' control, it becomes void automatically from the date of the frustrating event.\n\nIn Satyabrata Ghosh v. Mugneeram Bangur (AIR 1954 SC 44), the Supreme Court held that Section 56 lays down a positive statutory rule in India, not dependent on English implied-term fictions. "Impossible" means practically impracticable and useless relative to the contract's object and purpose—striking at the foundation of the bargain. Recognized grounds include destruction of subject matter, change of law, death/incapacity in personal contracts, failure of essential pre-conditions, and war.\n\nCrucial exceptions exist: mere hardship, commercial unprofitability, wage/price hikes, strikes, or alternative transport detours (such as Suez Canal closure in Tsakiroglou & Co. v. Noblee Thorl) do not discharge a contract.`
+    },
+    {
+      q: `8. Discuss the legal validity and types of E-Contracts under the IT Act, 2000.`,
+      tag: `Unit XIII ·  Q1 & Q4`,
+      ans: `An E-Contract is an agreement formed electronically between an Originator and an Addressee using digital networks. It must satisfy every essential of Section 10 of the Indian Contract Act, 1872 (offer, acceptance, lawful consideration, competency, free consent, lawful object).\n\nMajor types: (1) Shrink-wrap (software licensing triggered on installation/opening); (2) Click-wrap (explicit assent by clicking "I Agree" or checking a box); (3) Browser-wrap (terms accessed via hyperlink on another page); (4) EDI (B2B automated exchange of purchase orders/invoices); and (5) Email/Messaging contracts.\n\nStatutory & Judicial Validity: Section 10-A of the Information Technology Act, 2000 (added by the 2008 Amendment) provides that proposals, acceptances, and revocations expressed in electronic form shall not be deemed unenforceable solely because electronic means were used. Sections 65A, 65B, 85A–C, and 88A–B of the Indian Evidence Act govern admissibility and presumptions. The Supreme Court upheld email contracts in Trimex International v. Vedanta Aluminium and recognized WhatsApp/email agreements in Ambalal Sarabhai v. KS Infraspace.`
+    }
+  ],
+  m20: [
+    {
+      q: `1. Critically examine the law relating to Minor's Agreements and the Doctrine of Restitution.`,
+      tag: `Unit V ·  Q1, Q3, Q4`,
+      ans: `1. Statutory Foundation (Sec. 11): Section 11 of the Indian Contract Act, 1872 declares that every person is competent to contract who is of the age of majority (18 years under the Indian Majority Act, 1875), of sound mind, and not disqualified by law. Earlier judicial uncertainty on whether a minor's agreement was void or voidable was conclusively settled by the Privy Council in Mohori Bibee v. Dharmodas Ghose (1903), where a minor mortgaged immovable property for ₹20,000 (receiving ₹8,000). Holding that Section 11 makes competency a precondition, the court ruled a minor's agreement void ab initio—and refused recovery under Sections 64 and 65 because no valid contract ever existed.\n\n2. Legal Effects of Minor's Agreements:\n• No Estoppel: Even if a minor fraudulently misrepresents age, the minor cannot be estopped from pleading minority in defence.\n• No Liability in Contract or Connected Tort: A minor cannot be sued in tort for a breach that indirectly enforces a void contract.\n• No Ratification: Upon turning 18, a minor cannot ratify an agreement made during minority; a fresh promissory note for an old minor loan lacks valid consideration.\n• Minor as Beneficiary: Nothing bars a minor from enforcing promises made in their favour (e.g., promissory notes or admitted to partnership benefits under Sec. 30, Partnership Act).\n• Guardians' Contracts: A certified guardian acting within authority and for the minor's benefit (e.g., court-sanctioned sale) can bind the minor.\n\n3. Necessaries (Sec. 68): A supplier of necessaries suited to the minor's condition in life (food, shelter, education, legal defence—excluding luxuries) is entitled to reimbursement strictly from the minor's property/estate, with zero personal liability (Sarbijit Singh v. Harbhajan Singh).\n\n4. Doctrine of Restitution & Sec. 33 SRA 1963: Equitably, if a minor obtains traceable property or goods by misrepresenting age, courts may compel restoration of the specific property while still traceable; however, cash spent cannot be recovered as a loan. Section 33(1) and 33(2)(b) of the Specific Relief Act, 1963 codify balanced justice: when an instrument is cancelled at the minor's instance or the minor successfully resists a suit for lack of capacity under Sec. 11, the court may require restoration of benefits or compensation to the extent the minor or their estate actually benefited.`
+    },
+    {
+      q: `2. Define Consideration (Sec. 2(d)). Explain its essentials and exceptions to "No Consideration, No Contract."`,
+      tag: `Unit III ·  Q1 & Q3`,
+      ans: `1. Meaning & Definition: Consideration is the price paid for a promise (Sir Frederick Pollock) — quid pro quo. In Currie v. Misa, it was defined as some right, interest, profit, benefit, forbearance, detriment, or loss given or undertaken. Section 2(d) of the ICA 1872 defines it as: when, at the desire of the promisor, the promisee or any other person has done or abstained from doing, or does or abstains from doing, or promises to do or abstain from doing something, such act, abstinence, or promise is consideration.\n\n2. Six Essential Elements:\n• Must proceed at the desire of the promisor: Voluntary acts or acts done at a third party's order create no consideration (Durga Prasad v. Baldeo — shops built on Collector's order).\n• May move from promisee or any other person: Unlike English law, India recognizes privity of consideration (Chinaya v. Ramayya — mother's gift supported brother's annuity claim).\n• May be past, present (executed), or future (executory): Past voluntary service done for the promisor supports a subsequent promise; executed vs executory clarified in Union of India v. Chaman Lal Loona.\n• Need not be adequate: Explanation 2 to Sec. 25 confirms bad bargains remain valid if consent was free, though gross inadequacy is evidence of non-free consent.\n• Must be real, certain, and not illusory: Physically impossible, legally illegal, vague, or pre-existing public/contractual duties (e.g., pilot demanding extra money to land safely) are invalid.\n• Must be lawful (Sec. 23).\n\n3. Exceptions under Section 25 ("No Consideration, No Contract"):\n• Natural Love and Affection (Sec. 25(1)): Valid if expressed in writing, registered, and made out of natural love between near relatives (fails where parties are estranged, Rajlusmi Dabee v. Bhootnath).\n• Past Voluntary Service (Sec. 25(2)): Promise to compensate a person who voluntarily did something for the promisor or what the promisor was legally compellable to do.\n• Time-barred Debt (Sec. 25(3)): Written and signed promise by debtor or authorized agent to pay wholly or partly a limitation-barred debt.\n• Plus: Completed gifts (Expl. 1 to Sec. 25), Creation of Agency, and Sec. 63 remission.`
+    },
+    {
+      q: `3. Explain Free Consent (Sec. 14) and examine Coercion, Undue Influence, Fraud, Misrepresentation, and Mistake.`,
+      tag: `Unit VI ·  Q1 & Q2`,
+      ans: `1. Foundation: Under Section 13, two or more persons consent when they agree upon the same thing in the same sense (consensus ad idem). Under Section 14, consent is free only when not caused by Coercion (15), Undue Influence (16), Fraud (17), Misrepresentation (18), or Mistake (20–22).\n\n2. Coercion (Sec. 15): Committing or threatening any act forbidden by the Indian Penal Code, or unlawfully detaining or threatening to detain property, to prejudice any person and induce an agreement. In Chikkam Ammiraju v. Chickam Seshamma, a threat to commit suicide induced a release deed and was held coercion, making the deed voidable under Sec. 19.\n\n3. Undue Influence (Sec. 16): Subsists where one party is in a position to dominate the will of another (real/apparent authority, fiduciary relationship, or mental distress from age/illness) and uses that position for an unfair advantage. Under Sec. 16(3), if a dominant party enters an unconscionable transaction, the burden of disproving undue influence shifts to the dominant party (Lakshmi Amma v. T. Narayana).\n\n4. Fraud (Sec. 17): Intentional deception—suggesting false facts knowingly, active concealment, promising without intent to perform, or deceptive acts (Derry v. Peek). Mere silence is not fraud (Keates v. Lord Cadogan) unless there is a duty to speak, silence equals speech, half-truths, or changed circumstances. Fraud allows both rescission (Sec. 19) and deceit damages.\n\n5. Misrepresentation (Sec. 18): Positive false assertion of material fact made innocently/negligently without intent to deceive. Makes contract voidable (unless truth was discoverable with ordinary diligence), allowing rescission and benefit restoration under Sec. 64 / Sec. 75.\n\n6. Mistake (Secs. 20–22): Bilateral mistake of essential fact makes the agreement void (Sec. 20). Mistake of Indian law provides no relief (Sec. 21; Grant v. Borg), though foreign law counts as fact. Unilateral mistake of fact does not render a contract voidable (Sec. 22).`
+    },
+    {
+      q: `4. Examine Agreements Expressly Declared Void under Sections 24 to 30 of the Indian Contract Act.`,
+      tag: `Unit VIII ·  Q1 & Q5`,
+      ans: `Under Section 2(g), an agreement not enforceable by law is void. Sections 24 to 30 enumerate specific categories of agreements expressly declared void on grounds of illegality, public policy, freedom of trade/justice, certainty, and anti-gambling policy.\n\n1. Unlawful Consideration or Object in Part (Sec. 24): If any part of a single consideration for one or more objects—or any of several considerations for a single object—is unlawful, the entire agreement is void unless the unlawful portion is cleanly severable.\n2. Without Consideration (Sec. 25): Void unless covered by natural love/affection (written + registered), past voluntary service, or signed time-barred debt promise.\n3. Restraint of Marriage (Sec. 26): Every agreement restraining any person (other than a minor) from marrying is void.\n4. Restraint of Trade (Sec. 27): Every agreement restraining a lawful profession, trade, or business is void to that extent—including partial restraints in India (Madhub Chander v. Raj Coomar)—protecting Article 19(1)(g). Exceptions cover sale of goodwill (Chandra v. Parsullah), partnership restrictions, and during-employment confidentiality (Brahmaputra Tea Co.).\n5. Restraint of Legal Proceedings (Sec. 28): Agreements barring parties absolutely from enforcing rights in court or unreasonably curtailing limitation periods are void; genuine arbitration clauses remain valid.\n6. Uncertain Agreements (Sec. 29): Agreements whose meaning is not certain or capable of being made certain (e.g., ambiguous price terms) are void.\n7. Wagering Agreements (Sec. 30): Bets on uncertain events where parties have no interest beyond winning or losing are void and unenforceable (barring ₹500+ horse-racing prizes). Together, Sections 24–30 balance party autonomy with constitutional freedoms and judicial integrity.`
+    },
+    {
+      q: `5. Explain Quasi-Contracts (Secs. 68–72) and the Doctrine of Unjust Enrichment.`,
+      tag: `Unit X ·  Q1–Q3`,
+      ans: `1. Concept & Origin: A quasi-contract is an obligation resembling a contract imposed by law in the absence of offer, acceptance, or mutual consent, designed to prevent unjust enrichment. In Moses v. Macferlan, Lord Mansfield established that equity and justice intervene whenever a person retains money or benefits at another's expense against conscience. Claims are for liquidated money and bind specific persons (in personam), not the world at large.\n\n2. Statutory Provisions (Secs. 68–72, ICA 1872):\n• Section 68 (Necessaries): Reimbursement from the estate of a minor or person of unsound mind for necessaries suited to their condition in life supplied to them or dependents (Sarbijit Singh v. Harbhajan Singh).\n• Section 69 (Payment by Interested Person): A person who has an interest in paying money that another is legally bound to pay—and pays it—can recover from the obligor (e.g., paying overdue municipal taxes to stop auction of contracted mill).\n• Section 70 (Non-Gratuitous Act): Where a person lawfully does something or delivers goods non-gratuitously and the recipient enjoys the benefit, compensation is payable.\n• Section 71 (Finder of Goods): A finder taking custody of lost goods incurs the duties and liabilities of a bailee to preserve and return them.\n• Section 72 (Mistake or Coercion): A person receiving money or goods by mistake (of fact or law) or under coercion must repay or return it (State of MP v. Bhailal Bhai; STO v. Kanhaiya Lal).\n\n3. Remedies & Critique: Remedies span restitution, compensatory assessment, and equitable constructive trusts/injunctions. Critics note judicial discretion and overlap with implied contracts, yet Sections 68–72 remain indispensable for equitable recovery.`
+    },
+    {
+      q: `6. Discuss Remedies for Breach of Contract under Sections 73–75 with landmark judgments.`,
+      tag: `Unit XII ·  Q1, Q4, Q5`,
+      ans: `When a contract is breached—either actually on the due date or anticipatorily before performance (Sec. 39)—the aggrieved party may seek statutory and equitable remedies.\n\n1. Rescission (Sec. 75): A party rightfully rescinding a contract due to breach is discharged from further duties and entitled to compensation for non-fulfilment losses.\n\n2. Suit for Damages (Sec. 73): Codifies the foundational two-limb rule of Hadley v. Baxendale (1854): compensation is recoverable for (a) losses arising naturally in the usual course of things, OR (b) losses reasonably supposed to be in the contemplation of both parties at contract formation. Remote or indirect losses (such as uncommunicated special mill profits in Hadley) are excluded. Damages are compensatory, never punitive, and require proof of loss plus mitigation efforts by the claimant.\n\n3. Liquidated Damages & Penalty (Sec. 74): Where a sum is named in the contract as payable on breach (or stipulation by way of penalty), Indian law rejects the rigid English distinction between genuine liquidated damages and penalties. Courts award reasonable compensation not exceeding the named sum (Mackintosh v. Crow for exorbitant interest). Reasonable earnest money may be forfeited upon breach (Shree Hanuman Cotton Mills v. Tata Aircraft).\n\n4. Specific Performance & Injunction: Granted under the Specific Relief Act where damages are inadequate, excluding personal service contracts; however, negative covenants can be enforced by injunction (Warner Bros. v. Nelson).\n\n5. Quantum Meruit: Proportionate payment for part performance where discharge or voidness prevents full completion (Planche v. Colburn; Craven Ellis v. Canons), inapplicable to incomplete indivisible contracts (Cutter v. Powell).`
+    }
+  ]
+};
+
+const CASE_LAWS = [
+  {
+    id: `c1`,
+    name: `Mohori Bibee v. Dharmodas Ghose`,
+    year: `1903 · Privy Council`,
+    topic: `Minor's Agreement & Capacity (Sec. 11)`,
+    inSource: true,
+    facts: `Dharmodas Ghose, a minor, mortgaged his immovable property to Brahmo Dutt (a moneylender) to secure a loan of ₹20,000. Brahmo Dutt paid ₹8,000 and refused the balance; the minor's mother informed him of the minority and sued to cancel the mortgage.`,
+    principle: `A minor's agreement is void ab initio, not merely voidable. Under Section 11, competency is essential to form a contract; therefore Sections 64 and 65 do not compel repayment of a loan advanced to a minor.`,
+    relevance: `Foundational authority for Minor's Agreements in Unit V. Always cite alongside Sec. 11, Sec. 68 (necessaries), and Sec. 33 Specific Relief Act.`
+  },
+  {
+    id: `c2`,
+    name: `Carlill v. Carbolic Smoke Ball Co.`,
+    year: `1893 · Court of Appeal`,
+    topic: `General Offer & Acceptance by Conduct (Secs. 2(a), 8)`,
+    inSource: true,
+    facts: `The company advertised a £100 reward to anyone who contracted influenza after using its smoke ball as directed, stating £1,000 was deposited at Alliance Bank to show sincerity. Mrs. Carlill used it as instructed, caught influenza, and claimed £100.`,
+    principle: `An advertisement with clear terms and demonstrated legal intention (bank deposit) is a valid general offer to the public, not mere puffery. Performance of the conditions constitutes acceptance by conduct without prior notification.`,
+    relevance: `Core authority for General Offers, Unilateral Contracts, and distinguishing offers from invitations/puffery (Unit II).`
+  },
+  {
+    id: `c3`,
+    name: `Lalman Shukla v. Gauri Dutt`,
+    year: `1913 · Allahabad High Court`,
+    topic: `Communication of Offer (Sec. 4)`,
+    inSource: true,
+    facts: `The defendant sent his servant (plaintiff) to search for his missing nephew and later announced a public reward. The servant found the boy in ignorance of the reward and subsequently sued for it after learning of the announcement.`,
+    principle: `An offer has no legal effect until communicated to the offeree. One cannot accept an offer of which one has no knowledge; performing the act in ignorance creates no contract.`,
+    relevance: `Primary Indian case contrasting general offer communication with Carlill (Unit II).`
+  },
+  {
+    id: `c4`,
+    name: `Harvey v. Facey`,
+    year: `1893 · Privy Council`,
+    topic: `Offer vs Invitation to Offer (Information)`,
+    inSource: false,
+    facts: `Harvey telegraphed Facey: "Will you sell us Bumper Hall Pen? Telegraph lowest cash price." Facey replied: "Lowest price for Bumper Hall Pen £900." Harvey telegraphed accepting £900, and sued when Facey refused to sell.`,
+    principle: `Merely stating the lowest price in response to an inquiry is a supply of information (invitation to offer), not a binding offer to sell. Harvey's reply was the first offer, which Facey never accepted.`,
+    relevance: `Standard Contract-I reference (not excerpted in uploaded  notes) paired with Partridge v. Crittenden for Offer vs Invitation to Offer.`
+  },
+  {
+    id: `c5`,
+    name: `Bhagwandas Goverdhandas Kedia v. Girdharilal Parshottamdas`,
+    year: `1966 · Supreme Court of India`,
+    topic: `Instantaneous Communication & Acceptance (Sec. 4)`,
+    inSource: true,
+    facts: `A contract for cottonseed cake was negotiated over long-distance telephone between Ahmedabad and Khamgaon. A dispute arose over where the contract was formed for territorial jurisdiction.`,
+    principle: `For instantaneous communication (telephone), the postal dispatch rule does not apply. Acceptance is complete only when and where the offeror hears/receives the acceptance; the mirror-image rule also requires unconditional assent.`,
+    relevance: `Leading Supreme Court authority on Sec. 4 for telephone and electronic/email contracts (Unit II).`
+  },
+  {
+    id: `c6`,
+    name: `Chinaya v. Ramayya`,
+    year: `1882 · Madras High Court`,
+    topic: `Privity of Consideration (Sec. 2(d))`,
+    inSource: true,
+    facts: `A mother gifted property by deed to her daughter with a direction to pay an annual annuity to the mother's brother. The daughter executed a written promise in the brother's favour, then refused to pay, arguing he gave no consideration.`,
+    principle: `Under Section 2(d), consideration may move from "the promisee or any other person." The mother's property gift constituted valid consideration supporting the daughter's promise to the uncle.`,
+    relevance: `Key Indian precedent distinguishing Privity of Consideration from English law (Unit III).`
+  },
+  {
+    id: `c7`,
+    name: `Kedarnath v. Gorie Mohamed`,
+    year: `1886 · Calcutta High Court`,
+    topic: `Consideration & Promissory Liability (Sec. 2(d))`,
+    inSource: false,
+    facts: `The defendant subscribed ₹100 towards building a town hall in Howrah. Relying on the promised subscriptions, the plaintiff committee entered into construction contracts with builders; the defendant later refused to pay.`,
+    principle: `Where a promisee incurs a legal liability or expense on the faith of a charitable subscription made at the promisor's implied desire, the subscriber is bound to pay the promised amount.`,
+    relevance: `Standard Contract-I reference (not excerpted in uploaded  notes) illustrating consideration by detrimental reliance.`
+  },
+  {
+    id: `c8`,
+    name: `Abdul Aziz v. Masum Ali`,
+    year: `1914 · Allahabad High Court`,
+    topic: `Gratuitous Promise Without Consideration (Sec. 25)`,
+    inSource: false,
+    facts: `A promisor promised ₹500 for rebuilding a mosque, but the mosque committee took no concrete steps or financial liability on the faith of his subscription before his death.`,
+    principle: `A bare charitable subscription where the promisee suffers no detriment and takes no action on the faith of the promise is a mere nudum pactum (without consideration) and unenforceable.`,
+    relevance: `Standard Contract-I reference (not excerpted in uploaded  notes), routinely paired with Kedarnath v. Gorie Mohamed.`
+  },
+  {
+    id: `c9`,
+    name: `Raghunath Prasad v. Sarju Prasad`,
+    year: `1923 · Privy Council`,
+    topic: `Undue Influence & Burden of Proof (Sec. 16(3))`,
+    inSource: false,
+    facts: `A son facing criminal litigation mortgaged his property to a moneylender at 24% compound interest. When the debt grew enormously, he pleaded undue influence due to the unconscionable terms.`,
+    principle: `Under Section 16(3), three sequential stages apply: (1) relations must allow one party to dominate the will; (2) the dominant position must be used to obtain an unfair advantage; only then does (3) unconscionability shift the burden of proof. Urgent financial need alone does not create dominance.`,
+    relevance: `Standard Contract-I reference (not excerpted in uploaded  notes) clarifying the three-step test of Sec. 16(3).`
+  },
+  {
+    id: `c10`,
+    name: `Derry v. Peek`,
+    year: `1889 · House of Lords`,
+    topic: `Definition of Fraud (Sec. 17)`,
+    inSource: true,
+    facts: `A tramway company's prospectus claimed it had authority to use steam trams, honestly believing Board of Trade approval was a formality. Approval was later refused and shareholders sued directors for fraud.`,
+    principle: `Fraud requires a false representation made (1) knowingly, (2) without belief in its truth, or (3) recklessly careless whether it be true or false. An honest, though mistaken, belief negates fraud.`,
+    relevance: `Classic English definition of Fraud cited directly in Unit VI of the K-1005 notes.`
+  },
+  {
+    id: `c11`,
+    name: `Balfour v. Balfour`,
+    year: `1919 · Court of Appeal`,
+    topic: `Intention to Create Legal Relations`,
+    inSource: true,
+    facts: `A husband posted in Ceylon promised to pay his wife £30 monthly allowance while she stayed in England for health reasons. Upon later estrangement, she sued to enforce the monthly payment.`,
+    principle: `Social and domestic arrangements between spouses normally lack intention to create legal obligations and are therefore not enforceable contracts.`,
+    relevance: `Landmark authority for "Intention to create legal relations" in Units I & II.`
+  },
+  {
+    id: `c12`,
+    name: `Gherulal Parekh v. Mahadeodas Maiya`,
+    year: `1959 · Supreme Court of India`,
+    topic: `Wagering Agreements & Collateral Contracts (Secs. 23, 30)`,
+    inSource: false,
+    facts: `Two partners agreed to enter into wagering forward contracts on wheat. One partner paid the losses and sued the other for contribution; the defendant pleaded that the partnership was illegal under Secs. 23 and 30.`,
+    principle: `Under Section 30, a wagering agreement is void, NOT illegal or opposed to public policy under Section 23. Consequently, collateral agreements (such as a partnership to share profits/losses of wagers) remain valid and enforceable.`,
+    relevance: `Standard Supreme Court Contract-I authority (not excerpted in uploaded  notes) on Sec. 30 vs Sec. 23.`
+  },
+  {
+    id: `c13`,
+    name: `Satyabrata Ghosh v. Mugneeram Bangur`,
+    year: `1954 · Supreme Court of India (AIR 1954 SC 44)`,
+    topic: `Doctrine of Frustration (Sec. 56)`,
+    inSource: true,
+    facts: `A land developer agreed to sell a plot after constructing roads and drains. Wartime government requisition delayed development; the developer claimed the contract was frustrated under Section 56.`,
+    principle: `Section 56 is a self-contained positive rule in India. "Impossible" includes practical impracticability that destroys the foundation and object of the contract, though temporary wartime requisition here did not destroy the bargain's foundation.`,
+    relevance: `Primary Supreme Court authority on Frustration and Supervening Impossibility (Unit XI).`
+  },
+  {
+    id: `c14`,
+    name: `Hadley v. Baxendale`,
+    year: `1854 · Exchequer Court`,
+    topic: `Remoteness of Damages (Sec. 73)`,
+    inSource: true,
+    facts: `A miller's broken crankshaft was handed to a carrier for delivery to manufacturers as a pattern. Due to carrier delay, the mill stayed idle; the miller sued for wages, depreciation, and lost profits.`,
+    principle: `Damages are recoverable only for (1) losses arising naturally in the usual course, or (2) losses reasonably in contemplation of both parties at contracting. Lost profits were disallowed as remote because the carrier was not told no spare shaft existed.`,
+    relevance: `Direct foundation of Section 73 damages in Unit XII.`
+  },
+  {
+    id: `c15`,
+    name: `Fateh Chand v. Balkishan Das`,
+    year: `1963 · Supreme Court of India`,
+    topic: `Liquidated Damages, Penalty & Forfeiture (Sec. 74)`,
+    inSource: false,
+    facts: `Under a property sale agreement, the buyer paid ₹1,000 earnest money and ₹24,000 part price, with a clause allowing forfeiture of ₹25,000 upon buyer's default. The seller sought to forfeit the full ₹25,000.`,
+    principle: `Section 74 applies to all stipulations by way of penalty—including forfeiture of part-price beyond earnest money. Courts award only reasonable compensation not exceeding the stipulated sum, regardless of proof of actual loss where appropriate, and disallow unjust enrichment.`,
+    relevance: `Standard Supreme Court authority (not excerpted in uploaded  notes) paired with Shree Hanuman Cotton Mills on Sec. 74.`
+  }
+];
+
+const QUIZ_QUESTIONS = [
+  {
+    q: `Under which section of the Indian Contract Act, 1872 is a "Contract" defined?`,
+    opts: [`Section 2(a)`, `Section 2(e)`, `Section 2(h)`, `Section 2(i)`],
+    ans: 2,
+    exp: `Section 2(h) defines a contract as "an agreement enforceable by law." Sec. 2(e) defines agreement.`
+  },
+  {
+    q: `In which case did the Supreme Court rule that telephone acceptance is complete where and when it is received?`,
+    opts: [`Lalman Shukla v. Gauri Dutt`, `Bhagwandas Goverdhandas Kedia v. Girdharilal`, `Satyabrata Ghosh v. Mugneeram`, `Mohori Bibee v. Dharmodas Ghose`],
+    ans: 1,
+    exp: `Bhagwandas Kedia (1966) distinguished instantaneous telephonic communication from postal rules.`
+  },
+  {
+    q: `Under Section 4, when is communication of acceptance complete as against the proposer in a postal contract?`,
+    opts: [`When the letter reaches the proposer`, `When the proposer reads the letter`, `When it is put in transmission out of the acceptor's power`, `When the acceptor writes the letter`],
+    ans: 2,
+    exp: `As against the proposer, acceptance is complete upon posting (out of the acceptor's power).`
+  },
+  {
+    q: `In Hyde v. Wrench, what legal effect did the counter-offer of £950 have on the original £1,000 offer?`,
+    opts: [`Suspended it for 7 days`, `Terminated and cancelled the original offer`, `Converted it into a standing offer`, `Created a binding contract at £975`],
+    ans: 1,
+    exp: `A counter-offer rejects and extinguishes the original offer; the offeree cannot later accept it.`
+  },
+  {
+    q: `Which case held that a servant finding a lost boy without knowing about the reward cannot claim it?`,
+    opts: [`Carlill v. Carbolic Smoke Ball Co.`, `Felthouse v. Bindley`, `Lalman Shukla v. Gauri Dutt`, `Partridge v. Crittenden`],
+    ans: 2,
+    exp: `Lalman Shukla (1913) established that an offer must be communicated and known prior to performance.`
+  },
+  {
+    q: `Under Section 2(d) of the ICA, consideration in India:`,
+    opts: [`Must move only from the promisee`, `May move from the promisee or any other person`, `Cannot be past consideration`, `Must always be monetarily adequate`],
+    ans: 1,
+    exp: `Section 2(d) expressly allows consideration to move from "the promisee or any other person" (Chinaya v. Ramayya).`
+  },
+  {
+    q: `Which of the following agreements without consideration is valid under Section 25(3)?`,
+    opts: [`Oral promise to pay a time-barred debt`, `Written and signed promise to pay a time-barred debt`, `Oral promise out of natural love`, `Unregistered written gift promise`],
+    ans: 1,
+    exp: `Section 25(3) validates a promise to pay a limitation-barred debt if it is in writing and signed.`
+  },
+  {
+    q: `In Mohori Bibee v. Dharmodas Ghose (1903), the Privy Council held that a minor's agreement is:`,
+    opts: [`Voidable at the minor's option`, `Valid if beneficial`, `Void ab initio`, `Enforceable upon attaining 18`],
+    ans: 2,
+    exp: `Section 11 renders a minor incompetent to contract, making the agreement completely void from the beginning.`
+  },
+  {
+    q: `Under Section 68, a person supplying necessaries to a minor can recover reimbursement:`,
+    opts: [`Personally from the minor`, `From the minor's parents personally`, `From the minor's property/estate only`, `Only after the minor turns 18`],
+    ans: 2,
+    exp: `Section 68 permits reimbursement out of the incapable person's property, with no personal liability.`
+  },
+  {
+    q: `A threat to commit suicide to compel execution of a release deed amounts to:`,
+    opts: [`Undue Influence (Sec. 16)`, `Coercion (Sec. 15)`, `Fraud (Sec. 17)`, `Misrepresentation (Sec. 18)`],
+    ans: 1,
+    exp: `In Chikkam Ammiraju v. Chickam Seshamma, a threat of suicide was held to be coercion under Section 15.`
+  },
+  {
+    q: `Which case laid down that Fraud requires a false statement made knowingly, without belief in truth, or recklessly?`,
+    opts: [`Keates v. Lord Cadogan`, `Derry v. Peek`, `Phillips v. Brooks`, `Ratan Lal Ahluwalia`],
+    ans: 1,
+    exp: `Lord Herschell's three-part test in Derry v. Peek defines fraudulent misrepresentation.`
+  },
+  {
+    q: `What is the legal effect of a bilateral mistake as to a matter of fact essential to the agreement (Sec. 20)?`,
+    opts: [`Voidable at buyer's option`, `Valid and binding`, `Void`, `Remitted to arbitration`],
+    ans: 2,
+    exp: `Under Section 20, mutual mistake of essential fact prevents consensus ad idem and makes the agreement void.`
+  },
+  {
+    q: `Under Section 21, a mistake as to a law NOT in force in India has the same effect as:`,
+    opts: [`Mistake of Indian law (valid)`, `A mistake of fact`, `Coercion`, `Fraud`],
+    ans: 1,
+    exp: `Section 21 treats mistake of foreign law on the same footing as a mistake of fact.`
+  },
+  {
+    q: `Which section declares agreements in restraint of trade void, even if the restraint is partial (Madhub Chander)?`,
+    opts: [`Section 26`, `Section 27`, `Section 28`, `Section 30`],
+    ans: 1,
+    exp: `Section 27 voids agreements restraining lawful profession, trade, or business, subject to goodwill/partnership exceptions.`
+  },
+  {
+    q: `A contract dependent on a collateral uncertain future event is defined under Section 31 as:`,
+    opts: [`Wagering agreement`, `Contingent contract`, `Quasi-contract`, `Standard form contract`],
+    ans: 1,
+    exp: `Section 31 defines contingent contracts; wagering agreements are declared void under Section 30.`
+  },
+  {
+    q: `Which section imposes bailee-like duties on a person who finds lost goods and takes them into custody?`,
+    opts: [`Section 69`, `Section 70`, `Section 71`, `Section 72`],
+    ans: 2,
+    exp: `Section 71 states that a finder of goods is subject to the same responsibility as a bailee.`
+  },
+  {
+    q: `Under Section 63 of the ICA, remission (accepting a lesser amount in full satisfaction):`,
+    opts: [`Requires fresh consideration as in England`, `Needs no consideration or new agreement`, `Is void unless registered`, `Applies only to minors`],
+    ans: 1,
+    exp: `Section 63 departs from English accord and satisfaction by requiring no fresh consideration.`
+  },
+  {
+    q: `In Satyabrata Ghosh v. Mugneeram Bangur, the Supreme Court clarified that Section 56 covers:`,
+    opts: [`Only literal physical impossibility`, `Commercial price increases`, `Practical impracticability upsetting the contract's foundation`, `All labour strikes automatically`],
+    ans: 2,
+    exp: `Impossibility under Section 56 includes impracticability that destroys the object and purpose of the bargain.`
+  },
+  {
+    q: `Which case established the two-limb rule for Remoteness of Damages codified in Section 73?`,
+    opts: [`Mackintosh v. Crow`, `Hadley v. Baxendale`, `Warner Bros. v. Nelson`, `Cutter v. Powell`],
+    ans: 1,
+    exp: `Hadley v. Baxendale (1854) distinguishes natural/foreseen damages from unrecoverable remote losses.`
+  },
+  {
+    q: `Section 10-A of the Information Technology Act, 2000 ensures that a contract formed via electronic records:`,
+    opts: [`Is valid only if notarized`, `Shall not be deemed unenforceable solely for electronic medium`, `Applies only to B2B EDI`, `Overrides Section 11 capacity rules`],
+    ans: 1,
+    exp: `Section 10-A grants statutory recognition to proposals, acceptances, and revocations communicated electronically.`
+  }
+];
+
+let appState = {
+  currentView: `dashboard`,
+  currentTopicId: `t1`,
+  lastTopicId: `t1`,
+  priorityFilter: `all`,
+  qbankTab: `m4`,
+  caseFilter: `all`,
+  caseQuery: ``,
+  searchQuery: ``,
+  readTopics: [],
+  bookmarks: [],
+  quizIndex: 0,
+  quizScore: 0,
+  quizAnswered: {},
+  quizBestScore: 0,
+  sidebarCollapsed: false
+};
+
+function saveState() {
+  if (window.notebookAppApi && typeof window.notebookAppApi.setAppState === `function`) {
+    window.notebookAppApi.setAppState(appState).catch(function() {});
+  }
+}
+
+function getTopicById(id) {
+  for (let i = 0; i < TOPICS.length; i++) {
+    if (TOPICS[i].id === id) return TOPICS[i];
+  }
+  return TOPICS[0];
+}
+
+function isRead(id) {
+  return appState.readTopics.indexOf(id) !== -1;
+}
+
+function isBookmarked(id) {
+  return appState.bookmarks.indexOf(id) !== -1;
+}
+
+function priorityBadge(p) {
+  if (p === 1) return `<span class="badge badge-p1">Priority 1 · Core</span>`;
+  if (p === 2) return `<span class="badge badge-p2">Priority 2 · High</span>`;
+  return `<span class="badge badge-p3">Priority 3 · Focused</span>`;
+}
+
+function renderIcons() {
+  if (window.lucide && typeof window.lucide.createIcons === `function`) {
+    window.lucide.createIcons();
+  }
+}
+
+function updateChrome() {
+  const shell = document.getElementById(`app-shell`);
+  if (shell) {
+    if (appState.sidebarCollapsed) shell.classList.add(`sidebar-collapsed`);
+    else shell.classList.remove(`sidebar-collapsed`);
+  }
+
+  const navBtns = document.querySelectorAll(`.nav-btn[data-view]`);
+  navBtns.forEach(function(btn) {
+    const v = btn.getAttribute(`data-view`);
+    const active = (v === appState.currentView) || (appState.currentView === `topic` && v === `topics`);
+    if (active) btn.classList.add(`active`);
+    else btn.classList.remove(`active`);
+  });
+
+  const bmCount = document.getElementById(`nav-bm-count`);
+  if (bmCount) bmCount.textContent = String(appState.bookmarks.length);
+
+  const done = appState.readTopics.length;
+  const total = TOPICS.length;
+  const progText = document.getElementById(`sidebar-progress-text`);
+  if (progText) progText.textContent = `${done} / ${total}`;
+  const progBar = document.getElementById(`sidebar-progress-bar`);
+  if (progBar) progBar.style.width = `${Math.round((done / total) * 100)}%`;
+
+  const crumb = document.getElementById(`topbar-crumb`);
+  if (crumb) {
+    const labels = {
+      dashboard: `CCSU K-1005 · DASHBOARD`,
+      top10: `CCSU K-1005 · TOP 10 QUESTIONS`,
+      topics: `CCSU K-1005 · SYLLABUS TOPICS`,
+      topic: `CCSU K-1005 · TOPIC READER`,
+      qbank: `CCSU K-1005 · QUESTION BANKS`,
+      cases: `CCSU K-1005 · CASE LAWS (15)`,
+      revision: `CCSU K-1005 · QUICK REVISION`,
+      quiz: `CCSU K-1005 · MCQ MOCK TEST`,
+      bookmarks: `CCSU K-1005 · BOOKMARKS`,
+      search: `CCSU K-1005 · GLOBAL SEARCH`
+    };
+    crumb.textContent = labels[appState.currentView] || `CCSU K-1005`;
+  }
+}
+
+function toggleSidebar() {
+  const shell = document.getElementById(`app-shell`);
+  if (!shell) return;
+  if (window.innerWidth <= 900) {
+    shell.classList.toggle(`mobile-drawer-open`);
+  } else {
+    appState.sidebarCollapsed = !appState.sidebarCollapsed;
+    updateChrome();
+    saveState();
+  }
+}
+
+function closeMobileDrawer() {
+  const shell = document.getElementById(`app-shell`);
+  if (shell) shell.classList.remove(`mobile-drawer-open`);
+}
+
+function navigateTo(view, topicId) {
+  appState.currentView = view;
+  if (topicId) {
+    appState.currentTopicId = topicId;
+    appState.lastTopicId = topicId;
+  }
+  closeMobileDrawer();
+  renderCurrentView();
+  saveState();
+  window.scrollTo(0, 0);
+}
+
+function openTopic(id) {
+  navigateTo(`topic`, id);
+}
+
+function resumeLastTopic() {
+  openTopic(appState.lastTopicId || `t1`);
+}
+
+function jumpToPriority(p) {
+  appState.priorityFilter = String(p);
+  navigateTo(`topics`);
+}
+
+function setPriorityFilter(val) {
+  appState.priorityFilter = val;
+  renderCurrentView();
+  saveState();
+}
+
+function toggleRead(id) {
+  const idx = appState.readTopics.indexOf(id);
+  if (idx === -1) appState.readTopics.push(id);
+  else appState.readTopics.splice(idx, 1);
+  renderCurrentView();
+  saveState();
+}
+
+function toggleBookmark(id) {
+  const idx = appState.bookmarks.indexOf(id);
+  if (idx === -1) appState.bookmarks.push(id);
+  else appState.bookmarks.splice(idx, 1);
+  renderCurrentView();
+  saveState();
+}
+
+function setQBankTab(tab) {
+  appState.qbankTab = tab;
+  renderCurrentView();
+  saveState();
+}
+
+function setCaseFilter(val) {
+  appState.caseFilter = val;
+  renderCurrentView();
+}
+
+function updateCaseSearch(val) {
+  appState.caseQuery = val;
+  renderCasesListOnly();
+}
+
+function updateGlobalSearch(val) {
+  appState.searchQuery = val;
+  renderSearchResultsOnly();
+}
+
+function answerQuiz(idx) {
+  const qi = appState.quizIndex;
+  if (appState.quizAnswered[qi] !== undefined) return;
+  appState.quizAnswered[qi] = idx;
+  if (idx === QUIZ_QUESTIONS[qi].ans) {
+    appState.quizScore += 1;
+    if (appState.quizScore > appState.quizBestScore) {
+      appState.quizBestScore = appState.quizScore;
+    }
+  }
+  renderCurrentView();
+  saveState();
+}
+
+function nextQuizQ() {
+  if (appState.quizIndex < QUIZ_QUESTIONS.length - 1) {
+    appState.quizIndex += 1;
+    renderCurrentView();
+  }
+}
+
+function prevQuizQ() {
+  if (appState.quizIndex > 0) {
+    appState.quizIndex -= 1;
+    renderCurrentView();
+  }
+}
+
+function resetQuiz(btn) {
+  if (btn && btn.dataset.armed !== `true`) {
+    btn.dataset.armed = `true`;
+    btn.textContent = `Click again to reset`;
+    return;
+  }
+  appState.quizIndex = 0;
+  appState.quizScore = 0;
+  appState.quizAnswered = {};
+  renderCurrentView();
+  saveState();
+}
+
+function renderDashboard() {
+  const lastTopic = getTopicById(appState.lastTopicId || `t1`);
+  const p1Done = TOPICS.filter(function(t) { return t.priority === 1 && isRead(t.id); }).length;
+  const p1Total = TOPICS.filter(function(t) { return t.priority === 1; }).length;
+  const pct = Math.round((appState.readTopics.length / TOPICS.length) * 100);
+
+  let top5Html = ``;
+  for (let i = 0; i < 5; i++) {
+    const q = TOP10_QUESTIONS[i];
+    top5Html += `
+      <button type="button" class="topic-row" onclick="openTopic('${q.topicId}')">
+        <div class="topic-row-top">
+          <p class="topic-row-title">${q.rank}. ${q.title}</p>
+          <span class="badge">${q.sections}</span>
+        </div>
+        <div class="data-label">${q.sourceTag}</div>
+      </button>
+    `;
+  }
+
+  return `
+    <div class="page-head">
+      <div class="page-kicker">CCSU LLB 1ST SEMESTER · BL/BCL-3004 / K-1005</div>
+      <h1 class="page-title">Contract-I (General Principles of Contract)</h1>
+      <p class="page-lede">Structured digital textbook and exam preparation workspace built from the uploaded  College of Law K-1005 syllabus and study material.</p>
+    </div>
+
+    <div class="kpi-grid">
+      <div class="panel panel-compact">
+        <div class="data-label">Topics Completed</div>
+        <div class="kpi-val">${appState.readTopics.length} / ${TOPICS.length}</div>
+        <div class="kpi-note">${pct}% syllabus read</div>
+      </div>
+      <div class="panel panel-compact">
+        <div class="data-label">Priority 1 Core</div>
+        <div class="kpi-val">${p1Done} / ${p1Total}</div>
+        <div class="kpi-note">High-weightage core topics</div>
+      </div>
+      <div class="panel panel-compact">
+        <div class="data-label">Bookmarked Topics</div>
+        <div class="kpi-val">${appState.bookmarks.length}</div>
+        <div class="kpi-note">Saved for revision</div>
+      </div>
+      <div class="panel panel-compact">
+        <div class="data-label">Best Mock Score</div>
+        <div class="kpi-val">${appState.quizBestScore} / ${QUIZ_QUESTIONS.length}</div>
+        <div class="kpi-note">ICA 1872 & IT Act MCQs</div>
+      </div>
+    </div>
+
+    <div class="two-col-asymm">
+      <section>
+        <div class="panel" style="margin-bottom: var(--space-lg);">
+          <div class="data-label">Continue Studying</div>
+          <h2 class="section-title" style="margin-top: var(--space-xs);">${lastTopic.title}</h2>
+          <p style="color: var(--on-surface-variant); margin: 0 0 var(--space-md);">${lastTopic.summary}</p>
+          <div class="chip-row">
+            <button type="button" class="btn btn-primary" onclick="openTopic('${lastTopic.id}')">
+              <i data-lucide="book-open" width="16" height="16" aria-hidden="true"></i>
+              <span>Open Last-Read Topic</span>
+            </button>
+            <button type="button" class="btn" onclick="navigateTo('topics')">Browse All 26 Topics</button>
+          </div>
+        </div>
+
+        <div class="subhead" style="margin-bottom: var(--space-sm);">High-Value Top Questions (1–5)</div>
+        <div class="list-stack">
+          ${top5Html}
+        </div>
+        <div style="margin-top: var(--space-sm);">
+          <button type="button" class="btn btn-sm" onclick="navigateTo('top10')">View All Top 10 Questions</button>
+        </div>
+      </section>
+
+      <aside class="list-stack">
+        <div class="panel panel-compact">
+          <div class="data-label">Source & Syllabus Audit</div>
+          <h3 class="subhead" style="margin-top: var(--space-xs);">Grounding Notice</h3>
+          <p style="font-size: 0.9rem; color: var(--on-surface-variant); margin: 0 0 var(--space-sm);">
+            All 13 syllabus units, statutory sections, and unit-end <em>Important Questions</em> come directly from the uploaded  K-1005 Study Material.
+          </p>
+          <div class="callout callout-warn" style="font-size: 0.85rem; margin: 0;">
+            <strong>PYQ Frequency Note:</strong> No standalone CCSU year-wise question paper PDF was present in the uploaded source. Question priorities reflect the uploaded syllabus and  unit-end question lists rather than fabricated year counts.
+          </div>
+        </div>
+
+        <div class="panel panel-compact">
+          <div class="data-label">Quick Navigation</div>
+          <div class="chip-row" style="margin-top: var(--space-sm);">
+            <button type="button" class="btn btn-sm" onclick="jumpToPriority(1)">Priority 1 (9)</button>
+            <button type="button" class="btn btn-sm" onclick="jumpToPriority(2)">Priority 2 (10)</button>
+            <button type="button" class="btn btn-sm" onclick="jumpToPriority(3)">Priority 3 (7)</button>
+            <button type="button" class="btn btn-sm" onclick="navigateTo('qbank')">4M/10M/20M Banks</button>
+            <button type="button" class="btn btn-sm" onclick="navigateTo('cases')">15 Case Laws</button>
+            <button type="button" class="btn btn-sm" onclick="navigateTo('quiz')">20-Q Mock Test</button>
+          </div>
+        </div>
+      </aside>
+    </div>
+  `;
+}
+
+function renderTop10() {
+  let html = `
+    <div class="page-head">
+      <div class="page-kicker">ESSENTIAL EXAM COVERAGE · K-1005</div>
+      <h1 class="page-title">Top 10 Important Questions</h1>
+      <p class="page-lede">Structured exam frameworks mapped to the uploaded  K-1005 syllabus and unit-end Important Questions.</p>
+    </div>
+    <div class="list-stack">
+  `;
+
+  TOP10_QUESTIONS.forEach(function(item) {
+    html += `
+      <details class="qa-item" ${item.rank === 1 ? `open` : ``}>
+        <summary>
+          <span><strong>Q${item.rank}.</strong> ${item.title}</span>
+          <span class="badge">${item.sections}</span>
+        </summary>
+        <div class="qa-body">
+          <div class="data-label" style="margin-bottom: var(--space-xs);">${item.sourceTag}</div>
+          <p>${item.answer}</p>
+          <button type="button" class="btn btn-sm btn-primary" onclick="openTopic('${item.topicId}')">Open Full Topic Notes</button>
+        </div>
+      </details>
+    `;
+  });
+
+  html += `</div>`;
+  return html;
+}
+
+function renderTopicsList() {
+  const pf = appState.priorityFilter;
+  const filtered = TOPICS.filter(function(t) {
+    if (pf === `all`) return true;
+    return String(t.priority) === pf;
+  });
+
+  let listHtml = ``;
+  filtered.forEach(function(t) {
+    const readBadge = isRead(t.id) ? `<span class="badge badge-done">Read</span>` : ``;
+    const bmBadge = isBookmarked(t.id) ? `<span class="badge badge-p1">Bookmarked</span>` : ``;
+    listHtml += `
+      <button type="button" class="topic-row" onclick="openTopic('${t.id}')">
+        <div class="topic-row-top">
+          <p class="topic-row-title">${t.title}</p>
+          <div class="chip-row">
+            ${priorityBadge(t.priority)}
+            ${readBadge}
+            ${bmBadge}
+          </div>
+        </div>
+        <div style="font-size: 0.9rem; color: var(--on-surface-variant);">${t.summary}</div>
+        <div class="data-label">${t.unit} · ${t.sections}</div>
+      </button>
+    `;
+  });
+
+  return `
+    <div class="page-head">
+      <div class="page-kicker">SYLLABUS EXPLORER · 13 UNITS</div>
+      <h1 class="page-title">Syllabus Topics by Priority</h1>
+      <p class="page-lede">Filter by Priority 1, 2, or 3 and open any topic for focused single-topic reading.</p>
+    </div>
+
+    <div class="chip-row" style="margin-bottom: var(--space-lg);" role="group" aria-label="Priority filters">
+      <button type="button" class="filter-pill ${pf === `all` ? `active` : ``}" onclick="setPriorityFilter('all')">All Topics (26)</button>
+      <button type="button" class="filter-pill ${pf === `1` ? `active` : ``}" onclick="setPriorityFilter('1')">Priority 1 · Core (9)</button>
+      <button type="button" class="filter-pill ${pf === `2` ? `active` : ``}" onclick="setPriorityFilter('2')">Priority 2 · High (10)</button>
+      <button type="button" class="filter-pill ${pf === `3` ? `active` : ``}" onclick="setPriorityFilter('3')">Priority 3 · Focused (7)</button>
+    </div>
+
+    <div class="list-stack">
+      ${listHtml}
+    </div>
+  `;
+}
+
+function renderSingleTopic() {
+  const t = getTopicById(appState.currentTopicId);
+  const idx = TOPICS.findIndex(function(item) { return item.id === t.id; });
+  const prevTopic = idx > 0 ? TOPICS[idx - 1] : null;
+  const nextTopic = idx < TOPICS.length - 1 ? TOPICS[idx + 1] : null;
+
+  const essentialsHtml = t.essentials.map(function(e) { return `<li>${e}</li>`; }).join(``);
+  const illHtml = t.illustrations.map(function(il) { return `<li>${il}</li>`; }).join(``);
+  const casesHtml = t.cases.map(function(c) { return `<span class="badge">${c}</span>`; }).join(``);
+  const revHtml = t.revisionPoints.map(function(r) { return `<li>${r}</li>`; }).join(``);
+
+  return `
+    <article class="reading-wrap">
+      <div class="page-head">
+        <div class="chip-row" style="margin-bottom: var(--space-sm);">
+          ${priorityBadge(t.priority)}
+          <span class="badge">${t.unit}</span>
+          <span class="badge">${t.sections}</span>
+        </div>
+        <h1 class="page-title">${t.title}</h1>
+        <p class="page-lede">${t.summary}</p>
+        <div class="chip-row" style="margin-top: var(--space-md);">
+          <button type="button" class="btn btn-sm ${isRead(t.id) ? `btn-primary` : ``}" onclick="toggleRead('${t.id}')">
+            <i data-lucide="check-circle" width="15" height="15" aria-hidden="true"></i>
+            <span>${isRead(t.id) ? `Completed` : `Mark as Read`}</span>
+          </button>
+          <button type="button" class="btn btn-sm ${isBookmarked(t.id) ? `btn-primary` : ``}" onclick="toggleBookmark('${t.id}')">
+            <i data-lucide="bookmark" width="15" height="15" aria-hidden="true"></i>
+            <span>${isBookmarked(t.id) ? `Bookmarked` : `Bookmark Topic`}</span>
+          </button>
+          <button type="button" class="btn btn-sm" onclick="navigateTo('topics')">
+            <i data-lucide="list" width="15" height="15" aria-hidden="true"></i>
+            <span>All Topics</span>
+          </button>
+        </div>
+      </div>
+
+      <section class="topic-section">
+        <h3>1. Essential Elements & Statutory Rules</h3>
+        <ul>${essentialsHtml}</ul>
+      </section>
+
+      <section class="topic-section">
+        <h3>2. Illustrations & Practical Examples</h3>
+        <ul>${illHtml}</ul>
+      </section>
+
+      <section class="topic-section">
+        <h3>3. Detailed Academic Notes</h3>
+        <p>${t.detailedNotes}</p>
+      </section>
+
+      <section class="topic-section">
+        <h3>4. Leading Case Laws</h3>
+        <div class="chip-row">${casesHtml}</div>
+      </section>
+
+      <section class="topic-section">
+        <h3>5. Exam-Ready Answer Structure</h3>
+        <div class="callout">${t.examOutline}</div>
+      </section>
+
+      <section class="topic-section">
+        <h3>6. Quick Revision Points</h3>
+        <ul>${revHtml}</ul>
+      </section>
+
+      <nav class="topic-nav-bar" aria-label="Topic pagination">
+        <button type="button" class="btn" ${prevTopic ? `onclick="openTopic('${prevTopic.id}')"` : `disabled`}>
+          <i data-lucide="arrow-left" width="16" height="16" aria-hidden="true"></i>
+          <span>${prevTopic ? `Prev: ${prevTopic.title}` : `First Topic`}</span>
+        </button>
+        <button type="button" class="btn btn-primary" ${nextTopic ? `onclick="openTopic('${nextTopic.id}')"` : `disabled`}>
+          <span>${nextTopic ? `Next: ${nextTopic.title}` : `Last Topic`}</span>
+          <i data-lucide="arrow-right" width="16" height="16" aria-hidden="true"></i>
+        </button>
+      </nav>
+    </article>
+  `;
+}
+
+function renderQuestionBank() {
+  const tab = appState.qbankTab;
+  const items = QUESTION_BANK[tab] || QUESTION_BANK.m4;
+  const labels = {
+    m4: `4-Mark Short Answers (75–150 words)`,
+    m10: `10-Mark Medium Answers (250–400 words)`,
+    m20: `20-Mark Long Essay Answers (600–900 words)`
+  };
+
+  let qHtml = ``;
+  items.forEach(function(item, idx) {
+    const paragraphs = item.ans.split(`\n\n`).map(function(p) {
+      return `<p>${p.replace(/\n/g, `<br>`)}</p>`;
+    }).join(``);
+    qHtml += `
+      <details class="qa-item" ${idx === 0 ? `open` : ``}>
+        <summary>
+          <span>${item.q}</span>
+          <span class="badge">${item.tag}</span>
+        </summary>
+        <div class="qa-body">${paragraphs}</div>
+      </details>
+    `;
+  });
+
+  return `
+    <div class="page-head">
+      <div class="page-kicker">EXAM WRITING BANK · 4M / 10M / 20M</div>
+      <h1 class="page-title">CCSU Structured Question Banks</h1>
+      <p class="page-lede">Model answers scaled for CCSU 4-mark, 10-mark, and 20-mark formats, grounded in the  K-1005 study notes and unit-end Important Questions.</p>
+    </div>
+
+    <div class="callout callout-warn" style="margin-bottom: var(--space-lg); font-size: 0.9rem;">
+      <strong>Verification Transparency:</strong> Questions are sourced from the uploaded K-1005 unit-end <em>Important Questions</em> and syllabus units. Because standalone year-wise CCSU previous papers were not uploaded, verified year-by-year repetition counts are not fabricated.
+    </div>
+
+    <div class="chip-row" style="margin-bottom: var(--space-lg);" role="tablist" aria-label="Question mark format">
+      <button type="button" class="filter-pill ${tab === `m4` ? `active` : ``}" onclick="setQBankTab('m4')">4-Mark (10 Qs)</button>
+      <button type="button" class="filter-pill ${tab === `m10` ? `active` : ``}" onclick="setQBankTab('m10')">10-Mark (8 Qs)</button>
+      <button type="button" class="filter-pill ${tab === `m20` ? `active` : ``}" onclick="setQBankTab('m20')">20-Mark (6 Qs)</button>
+    </div>
+
+    <h2 class="subhead" style="margin-bottom: var(--space-sm);">${labels[tab]}</h2>
+    <div class="list-stack">${qHtml}</div>
+  `;
+}
+
+function getFilteredCases() {
+  const q = appState.caseQuery.trim().toLowerCase();
+  return CASE_LAWS.filter(function(c) {
+    if (appState.caseFilter === `source` && !c.inSource) return false;
+    if (appState.caseFilter === `supp` && c.inSource) return false;
+    if (!q) return true;
+    return (c.name + ` ` + c.topic + ` ` + c.facts + ` ` + c.principle).toLowerCase().indexOf(q) !== -1;
+  });
+}
+
+function renderCasesCardsMarkup() {
+  const list = getFilteredCases();
+  if (list.length === 0) {
+    return `<div class="panel">No case laws matched your filter. Try clearing the search box or switching source filter.</div>`;
+  }
+  return list.map(function(c) {
+    const srcBadge = c.inSource
+      ? `<span class="badge badge-done">In K-1005 Notes</span>`
+      : `<span class="badge badge-p2">Supplementary Reference</span>`;
+    return `
+      <div class="panel panel-compact" style="margin-bottom: var(--space-md);">
+        <div class="topic-row-top" style="margin-bottom: var(--space-xs);">
+          <h3 class="subhead" style="margin: 0;">${c.name}</h3>
+          <div class="chip-row">
+            <span class="badge">${c.year}</span>
+            ${srcBadge}
+          </div>
+        </div>
+        <div class="data-label" style="margin-bottom: var(--space-sm); color: var(--primary);">${c.topic}</div>
+        <p style="margin: 0 0 var(--space-xs);"><strong>Facts:</strong> ${c.facts}</p>
+        <p style="margin: 0 0 var(--space-xs);"><strong>Held / Principle:</strong> ${c.principle}</p>
+        <p style="margin: 0; color: var(--on-surface-variant); font-size: 0.9rem;"><strong>Exam Relevance:</strong> ${c.relevance}</p>
+      </div>
+    `;
+  }).join(``);
+}
+
+function renderCasesListOnly() {
+  const container = document.getElementById(`cases-list-container`);
+  if (container) container.innerHTML = renderCasesCardsMarkup();
+}
+
+function renderCaseLaws() {
+  return `
+    <div class="page-head">
+      <div class="page-kicker">LANDMARK AUTHORITIES · 15 CASES</div>
+      <h1 class="page-title">Searchable Case Law Digest</h1>
+      <p class="page-lede">Facts, legal principles, and exam relevance. Cases directly excerpted in the uploaded  K-1005 notes are tagged separately from standard supplementary Contract-I authorities.</p>
+    </div>
+
+    <div class="search-bar-row">
+      <div class="field-group">
+        <label class="field-label" for="case-search-input">Search by case name, section, or principle</label>
+        <input id="case-search-input" class="input-control" type="text" value="${appState.caseQuery.replace(/"/g, `&quot;`)}" oninput="updateCaseSearch(this.value)" placeholder="e.g. Mohori Bibee, frustration, Section 73">
+      </div>
+      <div class="field-group">
+        <label class="field-label" for="case-source-select">Source Filter</label>
+        <select id="case-source-select" class="input-control" onchange="setCaseFilter(this.value)">
+          <option value="all" ${appState.caseFilter === `all` ? `selected` : ``}>All Cases (15)</option>
+          <option value="source" ${appState.caseFilter === `source` ? `selected` : ``}>In K-1005 Notes (9)</option>
+          <option value="supp" ${appState.caseFilter === `supp` ? `selected` : ``}>Supplementary Landmark (6)</option>
+        </select>
+      </div>
+    </div>
+
+    <div id="cases-list-container">${renderCasesCardsMarkup()}</div>
+  `;
+}
+
+function renderRevision() {
+  const rows = TOPICS.map(function(t) {
+    return `
+      <tr>
+        <td><strong>${t.title}</strong><br><span class="data-label">${t.unit} · P${t.priority}</span></td>
+        <td style="font-family: var(--font-label); font-size: 0.8rem; color: var(--primary);">${t.sections}</td>
+        <td>
+          <ul style="margin: 0; padding-left: 1.1rem;">
+            ${t.revisionPoints.map(function(p) { return `<li>${p}</li>`; }).join(``)}
+          </ul>
+        </td>
+        <td><button type="button" class="btn btn-sm" onclick="openTopic('${t.id}')">Open</button></td>
+      </tr>
+    `;
+  }).join(``);
+
+  return `
+    <div class="page-head">
+      <div class="page-kicker">LAST-MINUTE REVISION · ALL 26 TOPICS</div>
+      <h1 class="page-title">Quick Revision Sheet</h1>
+      <p class="page-lede">Rapid-scan statutory sections and bullet takeaways across the entire Contract-I syllabus.</p>
+    </div>
+
+    <div class="panel panel-compact">
+      <table class="data-table">
+        <thead>
+          <tr>
+            <th>Topic & Unit</th>
+            <th>Sections</th>
+            <th>Key Takeaways</th>
+            <th>Read</th>
+          </tr>
+        </thead>
+        <tbody>${rows}</tbody>
+      </table>
+    </div>
+  `;
+}
+
+function renderQuiz() {
+  const qi = appState.quizIndex;
+  const q = QUIZ_QUESTIONS[qi];
+  const chosen = appState.quizAnswered[qi];
+  const answeredCount = Object.keys(appState.quizAnswered).length;
+
+  let optsHtml = ``;
+  q.opts.forEach(function(opt, idx) {
+    let cls = `quiz-option`;
+    if (chosen !== undefined) {
+      if (idx === q.ans) cls += ` correct`;
+      else if (idx === chosen) cls += ` wrong`;
+    }
+    optsHtml += `
+      <button type="button" class="${cls}" ${chosen !== undefined ? `disabled` : ``} onclick="answerQuiz(${idx})">
+        <span class="data-label">${String.fromCharCode(65 + idx)}.</span>
+        <span>${opt}</span>
+      </button>
+    `;
+  });
+
+  const feedbackHtml = chosen !== undefined
+    ? `<div class="callout" style="margin-top: var(--space-md);">
+         <strong>${chosen === q.ans ? `Correct.` : `Incorrect.`}</strong> ${q.exp}
+       </div>`
+    : ``;
+
+  return `
+    <div class="page-head">
+      <div class="page-kicker">PRACTICE TEST · 20 QUESTIONS</div>
+      <h1 class="page-title">Contract-I MCQ Mock Test</h1>
+      <p class="page-lede">Test your grasp of statutory sections, illustrations, and landmark judgments under ICA 1872 and IT Act Sec. 10-A.</p>
+    </div>
+
+    <div class="kpi-grid">
+      <div class="panel panel-compact">
+        <div class="data-label">Question</div>
+        <div class="kpi-val">${qi + 1} / ${QUIZ_QUESTIONS.length}</div>
+      </div>
+      <div class="panel panel-compact">
+        <div class="data-label">Current Score</div>
+        <div class="kpi-val">${appState.quizScore} / ${answeredCount}</div>
+      </div>
+      <div class="panel panel-compact">
+        <div class="data-label">Best Recorded</div>
+        <div class="kpi-val">${appState.quizBestScore} / ${QUIZ_QUESTIONS.length}</div>
+      </div>
+    </div>
+
+    <div class="panel reading-wrap">
+      <div class="data-label" style="margin-bottom: var(--space-xs);">Question ${qi + 1}</div>
+      <h2 class="subhead" style="margin-bottom: var(--space-md);">${q.q}</h2>
+      <div class="list-stack">${optsHtml}</div>
+      ${feedbackHtml}
+      <div class="topic-nav-bar">
+        <div class="chip-row">
+          <button type="button" class="btn btn-sm" ${qi === 0 ? `disabled` : ``} onclick="prevQuizQ()">Previous</button>
+          <button type="button" class="btn btn-sm btn-primary" ${qi === QUIZ_QUESTIONS.length - 1 ? `disabled` : ``} onclick="nextQuizQ()">Next Question</button>
+        </div>
+        <button type="button" class="btn btn-sm" onclick="resetQuiz(this)">Reset Mock Test</button>
+      </div>
+    </div>
+  `;
+}
+
+function renderBookmarks() {
+  const bms = TOPICS.filter(function(t) { return isBookmarked(t.id); });
+  let body = ``;
+  if (bms.length === 0) {
+    body = `
+      <div class="panel">
+        <h2 class="subhead">No Bookmarked Topics Yet</h2>
+        <p style="color: var(--on-surface-variant);">Open any syllabus topic and click <strong>Bookmark Topic</strong> to save high-focus notes here for quick exam review.</p>
+        <button type="button" class="btn btn-primary" onclick="navigateTo('topics')">Browse Syllabus Topics</button>
+      </div>
+    `;
+  } else {
+    body = `<div class="list-stack">` + bms.map(function(t) {
+      return `
+        <div class="topic-row">
+          <div class="topic-row-top">
+            <p class="topic-row-title">${t.title}</p>
+            ${priorityBadge(t.priority)}
+          </div>
+          <p style="margin: 0; color: var(--on-surface-variant); font-size: 0.9rem;">${t.summary}</p>
+          <div class="chip-row" style="margin-top: var(--space-xs);">
+            <button type="button" class="btn btn-sm btn-primary" onclick="openTopic('${t.id}')">Open Topic</button>
+            <button type="button" class="btn btn-sm" onclick="toggleBookmark('${t.id}')">Remove</button>
+          </div>
+        </div>
+      `;
+    }).join(``) + `</div>`;
+  }
+
+  return `
+    <div class="page-head">
+      <div class="page-kicker">SAVED STUDY LIST</div>
+      <h1 class="page-title">Bookmarked Topics</h1>
+      <p class="page-lede">Your personal shortlist for rapid pre-exam review.</p>
+    </div>
+    ${body}
+  `;
+}
+
+function escapeHtml(str) {
+  return String(str).replace(/&/g, `&amp;`).replace(/</g, `&lt;`).replace(/>/g, `&gt;`).replace(/"/g, `&quot;`);
+}
+
+function openQBankFromSearch(tab) {
+  appState.qbankTab = tab;
+  navigateTo(`qbank`);
+}
+
+function renderSearchResultsMarkup() {
+  const q = appState.searchQuery.trim().toLowerCase();
+  if (!q) {
+    return `<div class="panel" style="color: var(--on-surface-variant);">Type a keyword—such as <strong>Section 56</strong>, <strong>Mohori Bibee</strong>, <strong>privity</strong>, or <strong>click-wrap</strong>—to search across all 26 topics, 15 case laws, and 24 question bank entries.</div>`;
+  }
+
+  const matchedTopics = TOPICS.filter(function(t) {
+    return (t.title + ` ` + t.sections + ` ` + t.summary + ` ` + t.detailedNotes).toLowerCase().indexOf(q) !== -1;
+  });
+  const matchedCases = CASE_LAWS.filter(function(c) {
+    return (c.name + ` ` + c.topic + ` ` + c.principle).toLowerCase().indexOf(q) !== -1;
+  });
+  const allBank = []
+    .concat(QUESTION_BANK.m4.map(function(x) { return { tab: `m4`, label: `4-Mark`, q: x.q, tag: x.tag }; }))
+    .concat(QUESTION_BANK.m10.map(function(x) { return { tab: `m10`, label: `10-Mark`, q: x.q, tag: x.tag }; }))
+    .concat(QUESTION_BANK.m20.map(function(x) { return { tab: `m20`, label: `20-Mark`, q: x.q, tag: x.tag }; }));
+  const matchedBank = allBank.filter(function(b) {
+    return (b.q + ` ` + b.tag).toLowerCase().indexOf(q) !== -1;
+  });
+
+  if (matchedTopics.length === 0 && matchedCases.length === 0 && matchedBank.length === 0) {
+    return `<div class="panel">No topics, cases, or questions matched "<strong>${escapeHtml(q)}</strong>". Try a broader legal term or section number.</div>`;
+  }
+
+  let html = ``;
+  if (matchedTopics.length > 0) {
+    html += `<h2 class="subhead" style="margin-bottom: var(--space-sm);">Matching Topics (${matchedTopics.length})</h2><div class="list-stack" style="margin-bottom: var(--space-lg);">`;
+    matchedTopics.forEach(function(t) {
+      html += `
+        <button type="button" class="topic-row" onclick="openTopic('${t.id}')">
+          <div class="topic-row-top">
+            <p class="topic-row-title">${t.title}</p>
+            ${priorityBadge(t.priority)}
+          </div>
+          <div class="data-label">${t.unit} · ${t.sections}</div>
+        </button>
+      `;
+    });
+    html += `</div>`;
+  }
+
+  if (matchedCases.length > 0) {
+    html += `<h2 class="subhead" style="margin-bottom: var(--space-sm);">Matching Case Laws (${matchedCases.length})</h2><div class="list-stack" style="margin-bottom: var(--space-lg);">`;
+    matchedCases.forEach(function(c) {
+      html += `
+        <div class="panel panel-compact">
+          <div class="topic-row-top">
+            <strong>${c.name}</strong>
+            <span class="badge">${c.year}</span>
+          </div>
+          <p style="margin: var(--space-xs) 0 0; font-size: 0.9rem; color: var(--on-surface-variant);">${c.principle}</p>
+        </div>
+      `;
+    });
+    html += `</div>`;
+  }
+
+  if (matchedBank.length > 0) {
+    html += `<h2 class="subhead" style="margin-bottom: var(--space-sm);">Matching Question Bank Entries (${matchedBank.length})</h2><div class="list-stack">`;
+    matchedBank.forEach(function(b) {
+      html += `
+        <button type="button" class="topic-row" onclick="openQBankFromSearch('${b.tab}')">
+          <div class="topic-row-top">
+            <p class="topic-row-title">${b.q}</p>
+            <span class="badge">${b.label}</span>
+          </div>
+          <div class="data-label">${b.tag}</div>
+        </button>
+      `;
+    });
+    html += `</div>`;
+  }
+  return html;
+}
+
+function renderSearchResultsOnly() {
+  const box = document.getElementById(`global-search-results`);
+  if (box) box.innerHTML = renderSearchResultsMarkup();
+}
+
+function renderGlobalSearch() {
+  return `
+    <div class="page-head">
+      <div class="page-kicker">INSTANT COURSE INDEX</div>
+      <h1 class="page-title">Global Search</h1>
+      <p class="page-lede">Search across all Contract-I topics, ICA 1872 sections, and landmark cases.</p>
+    </div>
+
+    <div class="field-group" style="margin-bottom: var(--space-lg);">
+      <label class="field-label" for="global-search-input">Search topics, sections, or case names</label>
+      <input id="global-search-input" class="input-control" type="text" value="${appState.searchQuery.replace(/"/g, `&quot;`)}" oninput="updateGlobalSearch(this.value)" placeholder="e.g. Section 25, frustration, Derry v Peek, e-contract">
+    </div>
+
+    <div id="global-search-results">${renderSearchResultsMarkup()}</div>
+  `;
+}
+
+function renderCurrentView() {
+  const main = document.getElementById(`main-content`);
+  if (!main) return;
+
+  let html = ``;
+  if (appState.currentView === `dashboard`) html = renderDashboard();
+  else if (appState.currentView === `top10`) html = renderTop10();
+  else if (appState.currentView === `topics`) html = renderTopicsList();
+  else if (appState.currentView === `topic`) html = renderSingleTopic();
+  else if (appState.currentView === `qbank`) html = renderQuestionBank();
+  else if (appState.currentView === `cases`) html = renderCaseLaws();
+  else if (appState.currentView === `revision`) html = renderRevision();
+  else if (appState.currentView === `quiz`) html = renderQuiz();
+  else if (appState.currentView === `bookmarks`) html = renderBookmarks();
+  else if (appState.currentView === `search`) html = renderGlobalSearch();
+  else html = renderDashboard();
+
+  main.innerHTML = html;
+  updateChrome();
+  renderIcons();
+}
+
+async function initApp() {
+  try {
+    if (window.notebookAppApi && typeof window.notebookAppApi.getAppState === `function`) {
+      const saved = await window.notebookAppApi.getAppState();
+      if (saved && typeof saved === `object`) {
+        appState = Object.assign({}, appState, saved);
+      }
+    }
+  } catch (e) {}
+
+  renderCurrentView();
+
+  if (window.notebookAppApi && typeof window.notebookAppApi.notifyAppReady === `function`) {
+    window.notebookAppApi.notifyAppReady();
+  }
+}
+
+initApp();
+</script>
+</body>
+</html>
