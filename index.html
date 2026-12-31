@@ -5,7 +5,13 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="artifact-type" content="dashboard">
 <meta name="design-style" content="aurora">
+<meta name="theme-color" content="#0c1214">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <title>CCSU LLB Sem 1 · Contract-I (K-1005) Study Companion</title>
+<link rel="manifest" href="./manifest.webmanifest">
+<link rel="icon" type="image/png" sizes="192x192" href="./icons/icon-192.png">
+<link rel="apple-touch-icon" href="./icons/icon-192.png">
 <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Geist+Mono:wght@400;500;600&display=swap" rel="stylesheet">
 <script src="https://unpkg.com/lucide@1.43.0/dist/umd/lucide.min.js"></script>
 <style>
@@ -923,6 +929,10 @@ details.qa-item[open] summary {
         <div class="topbar-crumb" id="topbar-crumb">CCSU K-1005 · DASHBOARD</div>
       </div>
       <div class="topbar-actions">
+        <button class="btn btn-sm btn-primary" type="button" id="install-app-btn" onclick="installApp()" hidden>
+          <i data-lucide="download" width="15" height="15" aria-hidden="true"></i>
+          <span>Install</span>
+        </button>
         <button class="btn btn-sm" type="button" onclick="navigateTo('search')" aria-label="Open global search">
           <i data-lucide="search" width="15" height="15" aria-hidden="true"></i>
           <span>Search</span>
@@ -2999,6 +3009,45 @@ async function initApp() {
 }
 
 initApp();
+</script>
+<script>
+let deferredInstallPrompt = null;
+const installAppButton = document.getElementById(`install-app-btn`);
+
+window.addEventListener(`beforeinstallprompt`, function(event) {
+  event.preventDefault();
+  deferredInstallPrompt = event;
+  installAppButton.hidden = false;
+});
+
+window.addEventListener(`appinstalled`, function() {
+  deferredInstallPrompt = null;
+  installAppButton.hidden = true;
+});
+
+async function installApp() {
+  if (!deferredInstallPrompt) return;
+
+  installAppButton.disabled = true;
+  try {
+    await deferredInstallPrompt.prompt();
+    await deferredInstallPrompt.userChoice;
+    deferredInstallPrompt = null;
+    installAppButton.hidden = true;
+  } catch (error) {
+    console.error(`Unable to start app installation:`, error);
+  } finally {
+    installAppButton.disabled = false;
+  }
+}
+
+if (`serviceWorker` in navigator && window.isSecureContext) {
+  window.addEventListener(`load`, function() {
+    navigator.serviceWorker.register(`./service-worker.js`).catch(function(error) {
+      console.error(`Service worker registration failed:`, error);
+    });
+  });
+}
 </script>
 </body>
 </html>
